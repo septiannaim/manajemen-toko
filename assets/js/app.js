@@ -9,6 +9,7 @@ class App {
         this.currentPage = 'dashboard';
         this.sidebar = null;
         this.sidebarOverlay = null;
+        this.darkMode = false;
         this.init();
     }
 
@@ -34,6 +35,83 @@ class App {
         
         // Update gold prices display
         this.updateGoldPriceDisplay();
+        
+        // Initialize dark mode
+        this.initDarkMode();
+    }
+
+    /**
+     * Initialize Dark Mode
+     */
+    initDarkMode() {
+        // Check saved preference
+        const savedDarkMode = localStorage.getItem('darkMode');
+        if (savedDarkMode === 'true') {
+            this.enableDarkMode();
+        } else if (savedDarkMode === null && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // Check system preference
+            this.enableDarkMode();
+        }
+    }
+
+    /**
+     * Toggle Dark Mode
+     */
+    toggleDarkMode() {
+        if (this.darkMode) {
+            this.disableDarkMode();
+        } else {
+            this.enableDarkMode();
+        }
+    }
+
+    /**
+     * Enable Dark Mode
+     */
+    enableDarkMode() {
+        this.darkMode = true;
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('darkMode', 'true');
+        this.updateDarkModeIcon();
+        this.updateDarkModeToggles();
+    }
+
+    /**
+     * Disable Dark Mode
+     */
+    disableDarkMode() {
+        this.darkMode = false;
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('darkMode', 'false');
+        this.updateDarkModeIcon();
+        this.updateDarkModeToggles();
+    }
+
+    /**
+     * Update Dark Mode Icon
+     */
+    updateDarkModeIcon() {
+        const toggle = document.getElementById('darkModeToggle');
+        if (toggle) {
+            const icon = toggle.querySelector('i');
+            if (icon) {
+                icon.className = this.darkMode ? 'fas fa-sun text-lg md:text-xl' : 'fas fa-moon text-lg md:text-xl';
+            }
+        }
+    }
+
+    /**
+     * Update Dark Mode Toggles in Settings
+     */
+    updateDarkModeToggles() {
+        const settingsToggle = document.getElementById('darkModeToggleSettings');
+        if (settingsToggle) {
+            if (this.darkMode) {
+                settingsToggle.classList.add('active');
+            } else {
+                settingsToggle.classList.remove('active');
+            }
+        }
     }
 
     /**
@@ -63,6 +141,11 @@ class App {
             // Handle logout
             if (e.target.closest('#logoutBtn')) {
                 this.handleLogout();
+            }
+            
+            // Handle dark mode toggle
+            if (e.target.closest('#darkModeToggle')) {
+                this.toggleDarkMode();
             }
         });
 
@@ -576,4 +659,246 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Global functions for onclick handlers
 window.showPage = (page) => app.navigateTo(page);
-window.toggleSidebar = () => app.toggleSidebar();
+window.toggleSidebar = () => app.toggleSidebar();window.toggleDarkMode = () => app.toggleDarkMode();
+
+/**
+ * Export to PDF Function
+ */
+window.exportToPDF = function() {
+    // Show loading
+    app.showLoading('Membuat PDF...');
+    
+    // Create PDF content
+    const content = document.querySelector('.card') || document.querySelector('#page-container');
+    
+    // Use browser print with PDF settings
+    setTimeout(() => {
+        app.hideLoading();
+        
+        // Create a new window for printing
+        const printWindow = window.open('', '_blank');
+        
+        const shopInfo = Utils.getStorage('shopInfo', AppData.shopInfo);
+        const currentDate = new Date().toLocaleDateString('id-ID', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Laporan - ${shopInfo.name}</title>
+                <style>
+                    * { margin: 0; padding: 0; box-sizing: border-box; }
+                    body { 
+                        font-family: 'Segoe UI', Arial, sans-serif; 
+                        padding: 20px; 
+                        color: #333;
+                        line-height: 1.6;
+                    }
+                    .header { 
+                        text-align: center; 
+                        border-bottom: 2px solid #f59e0b;
+                        padding-bottom: 15px;
+                        margin-bottom: 20px;
+                    }
+                    .header h1 { 
+                        color: #f59e0b;
+                        font-size: 24px;
+                        margin-bottom: 5px;
+                    }
+                    .header p {
+                        color: #666;
+                        font-size: 12px;
+                    }
+                    .report-title {
+                        font-size: 18px;
+                        font-weight: bold;
+                        margin: 20px 0 10px;
+                        color: #333;
+                    }
+                    .report-date {
+                        color: #666;
+                        font-size: 12px;
+                        margin-bottom: 20px;
+                    }
+                    table { 
+                        width: 100%; 
+                        border-collapse: collapse; 
+                        margin: 15px 0;
+                    }
+                    th, td { 
+                        padding: 10px 8px; 
+                        border: 1px solid #ddd;
+                        text-align: left;
+                        font-size: 12px;
+                    }
+                    th { 
+                        background: #f59e0b;
+                        color: white;
+                        font-weight: 600;
+                    }
+                    tr:nth-child(even) { background: #f9f9f9; }
+                    .summary-box {
+                        display: flex;
+                        gap: 20px;
+                        margin: 20px 0;
+                    }
+                    .summary-item {
+                        flex: 1;
+                        padding: 15px;
+                        border-radius: 8px;
+                        text-align: center;
+                    }
+                    .summary-item.sales { background: #dcfce7; }
+                    .summary-item.purchase { background: #dbeafe; }
+                    .summary-item.profit { background: #fef3c7; }
+                    .summary-item h3 {
+                        font-size: 11px;
+                        color: #666;
+                        margin-bottom: 5px;
+                    }
+                    .summary-item p {
+                        font-size: 18px;
+                        font-weight: bold;
+                    }
+                    .footer {
+                        margin-top: 30px;
+                        text-align: center;
+                        font-size: 10px;
+                        color: #999;
+                        border-top: 1px solid #eee;
+                        padding-top: 15px;
+                    }
+                    @media print {
+                        body { padding: 0; }
+                        button { display: none !important; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="header">
+                    <h1>${shopInfo.name}</h1>
+                    <p>${shopInfo.tagline || 'Puji Rahayu'}</p>
+                    <p>${shopInfo.address || 'Jl. Raya Pasar No. 123'} | ${shopInfo.phone || '(031) 1234567'}</p>
+                </div>
+                
+                <div class="report-title">Laporan Transaksi</div>
+                <div class="report-date">Dicetak pada: ${currentDate}</div>
+                
+                <div class="summary-box">
+                    <div class="summary-item sales">
+                        <h3>TOTAL PENJUALAN</h3>
+                        <p style="color: #16a34a;">Rp 458.750.000</p>
+                    </div>
+                    <div class="summary-item purchase">
+                        <h3>TOTAL PEMBELIAN</h3>
+                        <p style="color: #2563eb;">Rp 312.450.000</p>
+                    </div>
+                    <div class="summary-item profit">
+                        <h3>LABA KOTOR</h3>
+                        <p style="color: #d97706;">Rp 146.300.000</p>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Penjualan</th>
+                            <th>Pembelian</th>
+                            <th>Laba</th>
+                            <th>Transaksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>06/03/2025</td>
+                            <td style="color: #16a34a;">Rp 15.750.000</td>
+                            <td style="color: #2563eb;">Rp 8.500.000</td>
+                            <td style="color: #d97706;">Rp 7.250.000</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>05/03/2025</td>
+                            <td style="color: #16a34a;">Rp 12.300.000</td>
+                            <td style="color: #2563eb;">Rp 6.800.000</td>
+                            <td style="color: #d97706;">Rp 5.500.000</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>04/03/2025</td>
+                            <td style="color: #16a34a;">Rp 18.500.000</td>
+                            <td style="color: #2563eb;">Rp 10.200.000</td>
+                            <td style="color: #d97706;">Rp 8.300.000</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>03/03/2025</td>
+                            <td style="color: #16a34a;">Rp 9.800.000</td>
+                            <td style="color: #2563eb;">Rp 5.500.000</td>
+                            <td style="color: #d97706;">Rp 4.300.000</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>02/03/2025</td>
+                            <td style="color: #16a34a;">Rp 14.200.000</td>
+                            <td style="color: #2563eb;">Rp 7.900.000</td>
+                            <td style="color: #d97706;">Rp 6.300.000</td>
+                            <td>7</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="font-weight: bold; background: #f3f4f6;">
+                            <td>Total</td>
+                            <td style="color: #16a34a;">Rp 70.550.000</td>
+                            <td style="color: #2563eb;">Rp 38.900.000</td>
+                            <td style="color: #d97706;">Rp 31.650.000</td>
+                            <td>36</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                
+                <div class="footer">
+                    <p>Dokumen ini digenerate secara otomatis oleh Sistem Pembukuan ${shopInfo.name}</p>
+                    <p>© ${new Date().getFullYear()} ${shopInfo.name}. All rights reserved.</p>
+                </div>
+                
+                <script>
+                    window.onload = function() {
+                        window.print();
+                    }
+                </script>
+            </body>
+            </html>
+        `);
+        
+        printWindow.document.close();
+        app.showToast('PDF siap dicetak!', 'success');
+    }, 500);
+};
+
+/**
+ * Export to Excel Function
+ */
+window.exportToExcel = function() {
+    app.showLoading('Membuat Excel...');
+    
+    // Create data for export
+    const data = [
+        { Tanggal: '06/03/2025', Penjualan: 15750000, Pembelian: 8500000, Laba: 7250000, Transaksi: 8 },
+        { Tanggal: '05/03/2025', Penjualan: 12300000, Pembelian: 6800000, Laba: 5500000, Transaksi: 6 },
+        { Tanggal: '04/03/2025', Penjualan: 18500000, Pembelian: 10200000, Laba: 8300000, Transaksi: 10 },
+        { Tanggal: '03/03/2025', Penjualan: 9800000, Pembelian: 5500000, Laba: 4300000, Transaksi: 5 },
+        { Tanggal: '02/03/2025', Penjualan: 14200000, Pembelian: 7900000, Laba: 6300000, Transaksi: 7 }
+    ];
+    
+    setTimeout(() => {
+        app.hideLoading();
+        Utils.exportToCSV(data, `Laporan_TokoEmas_${new Date().toISOString().slice(0,10)}.csv`);
+        app.showToast('File Excel berhasil diexport!', 'success');
+    }, 500);
+};

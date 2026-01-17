@@ -23,12 +23,35 @@
 }
 
 /* ========================================
+   Dark Mode Variables
+   ======================================== */
+
+:root {
+    --bg-primary: #f3f4f6;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+}
+
+.dark {
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --bg-card: #1f2937;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --border-color: #374151;
+}
+
+/* ========================================
    Layout Components
    ======================================== */
 
 /* Main Content Area */
 .main-content {
     @apply ml-0 min-h-screen transition-[margin-left] duration-300 ease-in-out;
+    background-color: var(--bg-primary);
 }
 
 @media (min-width: 1024px) {
@@ -92,11 +115,17 @@
    ======================================== */
 
 .card {
-    @apply bg-white rounded-xl shadow-sm overflow-hidden;
+    @apply rounded-xl shadow-sm overflow-hidden transition-colors duration-300;
+    background-color: var(--bg-card);
+}
+
+.dark .card {
+    @apply shadow-gray-900/20;
 }
 
 .card-header {
-    @apply p-6 border-b border-gray-100;
+    @apply p-6 border-b transition-colors duration-300;
+    border-color: var(--border-color);
 }
 
 .card-body {
@@ -104,11 +133,31 @@
 }
 
 .stat-card {
-    @apply bg-white rounded-xl shadow-sm p-6 border-l-4 transition-all duration-200;
+    @apply rounded-xl shadow-sm p-6 border-l-4 transition-all duration-200;
+    background-color: var(--bg-card);
 }
 
 .stat-card:hover {
     @apply -translate-y-0.5 shadow-md;
+}
+
+.dark .stat-card {
+    @apply shadow-gray-900/20;
+}
+
+/* Dark Mode Text Colors */
+.dark .text-gray-800 {
+    color: var(--text-primary);
+}
+
+.dark .text-gray-500,
+.dark .text-gray-600 {
+    color: var(--text-secondary);
+}
+
+.dark .border-gray-100,
+.dark .border-gray-200 {
+    border-color: var(--border-color);
 }
 
 /* ========================================
@@ -131,8 +180,16 @@
     @apply bg-transparent border border-gray-200 text-gray-700;
 }
 
+.dark .btn-outline {
+    @apply border-gray-600 text-gray-300;
+}
+
 .btn-outline:hover {
     @apply bg-gray-50;
+}
+
+.dark .btn-outline:hover {
+    @apply bg-gray-700;
 }
 
 .btn-danger {
@@ -151,20 +208,43 @@
     @apply bg-green-600 shadow-lg shadow-green-500/30;
 }
 
+.btn-blue {
+    @apply bg-blue-500 text-white;
+}
+
+.btn-blue:hover {
+    @apply bg-blue-600 shadow-lg shadow-blue-500/30;
+}
+
 /* ========================================
    Form Components
    ======================================== */
 
 .form-input {
     @apply w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm transition-all duration-200 outline-none;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
 }
 
 .form-input:focus {
     @apply border-gold-500 ring-3 ring-gold-500/10;
 }
 
+.form-input::placeholder {
+    @apply text-gray-400;
+}
+
 .form-select {
-    @apply w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none;
+    @apply w-full px-4 py-2.5 border rounded-lg text-sm outline-none appearance-none cursor-pointer;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem 1.25rem;
+    padding-right: 2.5rem;
 }
 
 .form-select:focus {
@@ -173,6 +253,45 @@
 
 .form-label {
     @apply block text-sm font-medium text-gray-700 mb-1.5;
+}
+
+/* Search Input Component */
+.search-wrapper {
+    @apply relative flex items-center w-full;
+}
+
+@media (min-width: 640px) {
+    .search-wrapper {
+        @apply w-auto min-w-[280px];
+    }
+}
+
+@media (min-width: 768px) {
+    .search-wrapper {
+        min-width: 320px;
+    }
+}
+
+.search-wrapper .search-icon {
+    @apply absolute left-3 text-gray-400 pointer-events-none z-10;
+}
+
+.search-wrapper .form-input {
+    @apply pl-10 w-full;
+}
+
+.search-wrapper .form-input:focus + .search-icon,
+.search-wrapper .form-input:focus ~ .search-icon {
+    @apply text-gold-500;
+}
+
+/* Search Input with Clear Button */
+.search-wrapper .search-clear {
+    @apply absolute right-3 text-gray-400 hover:text-gray-600 cursor-pointer hidden;
+}
+
+.search-wrapper .form-input:not(:placeholder-shown) ~ .search-clear {
+    @apply block;
 }
 
 /* ========================================
@@ -184,7 +303,7 @@
 }
 
 .data-table th {
-    @apply px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-left border-b border-gray-200;
+    @apply px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-left border-b border-gray-200 whitespace-nowrap;
 }
 
 .data-table td {
@@ -193,6 +312,41 @@
 
 .data-table tbody tr:hover {
     @apply bg-gray-50;
+}
+
+/* Responsive Table Container */
+.table-responsive {
+    @apply w-full overflow-x-auto -mx-4 px-4;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 768px) {
+    .table-responsive {
+        @apply mx-0 px-0;
+    }
+}
+
+/* Mobile Card View for Tables */
+.mobile-card-view {
+    @apply hidden;
+}
+
+@media (max-width: 767px) {
+    .mobile-card-view {
+        @apply block space-y-3;
+    }
+    
+    .desktop-table-view {
+        @apply hidden;
+    }
+}
+
+.mobile-transaction-card {
+    @apply bg-white border border-gray-200 rounded-xl p-4 shadow-sm;
+}
+
+.mobile-transaction-card:hover {
+    @apply shadow-md border-gray-300;
 }
 
 /* ========================================
@@ -236,7 +390,7 @@
 }
 
 .modal {
-    @apply bg-white rounded-xl shadow-2xl w-full max-w-lg scale-95 transition-transform duration-300;
+    @apply bg-white rounded-xl shadow-2xl w-full max-w-lg scale-95 transition-transform duration-300 max-h-[90vh] overflow-hidden flex flex-col;
 }
 
 .modal-backdrop.active .modal {
@@ -244,15 +398,36 @@
 }
 
 .modal-header {
-    @apply flex items-center justify-between p-6 border-b border-gray-100;
+    @apply flex items-center justify-between p-4 md:p-6 border-b border-gray-100 shrink-0;
 }
 
 .modal-body {
-    @apply p-6;
+    @apply p-4 md:p-6 overflow-y-auto flex-1;
 }
 
 .modal-footer {
-    @apply flex items-center justify-end gap-3 p-6 border-t border-gray-100;
+    @apply flex flex-col sm:flex-row items-center justify-end gap-3 p-4 md:p-6 border-t border-gray-100 shrink-0;
+}
+
+.modal-footer .btn {
+    @apply w-full sm:w-auto;
+}
+
+/* Modal Sizes */
+.modal-sm {
+    @apply max-w-sm;
+}
+
+.modal-lg {
+    @apply max-w-2xl;
+}
+
+.modal-xl {
+    @apply max-w-4xl;
+}
+
+.modal-full {
+    @apply max-w-full mx-4 h-[90vh];
 }
 
 /* ========================================
@@ -471,4 +646,343 @@
     .main-content {
         @apply !ml-0;
     }
+}
+/* ========================================
+   Empty State Components
+   ======================================== */
+
+.empty-state {
+    @apply flex flex-col items-center justify-center py-12 px-4 text-center;
+}
+
+.empty-state-icon {
+    @apply w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4;
+}
+
+.empty-state-icon i {
+    @apply text-3xl text-gray-400;
+}
+
+.empty-state-title {
+    @apply text-lg font-semibold text-gray-800 mb-2;
+}
+
+.empty-state-description {
+    @apply text-sm text-gray-500 mb-4 max-w-sm;
+}
+
+/* ========================================
+   Loading State Components
+   ======================================== */
+
+.loading-overlay {
+    @apply fixed inset-0 bg-white/80 z-50 flex items-center justify-center backdrop-blur-sm;
+}
+
+.loading-card {
+    @apply flex flex-col items-center gap-3 p-6 bg-white rounded-xl shadow-lg;
+}
+
+.loading-spinner-lg {
+    @apply w-12 h-12 border-4 border-gray-200 rounded-full border-t-gold-500 animate-spin;
+}
+
+.loading-text {
+    @apply text-sm text-gray-500 font-medium;
+}
+
+/* Skeleton Loading */
+.skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+}
+
+.skeleton-text {
+    @apply h-4 bg-gray-200 rounded animate-pulse;
+}
+
+.skeleton-text-sm {
+    @apply h-3 bg-gray-200 rounded animate-pulse;
+}
+
+.skeleton-avatar {
+    @apply w-10 h-10 bg-gray-200 rounded-full animate-pulse;
+}
+
+.skeleton-card {
+    @apply bg-white p-6 rounded-xl border border-gray-100;
+}
+
+/* ========================================
+   Confirmation Dialog
+   ======================================== */
+
+.confirm-dialog {
+    @apply text-center;
+}
+
+.confirm-dialog-icon {
+    @apply w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center;
+}
+
+.confirm-dialog-icon.danger {
+    @apply bg-red-100;
+}
+
+.confirm-dialog-icon.danger i {
+    @apply text-red-500 text-2xl;
+}
+
+.confirm-dialog-icon.warning {
+    @apply bg-yellow-100;
+}
+
+.confirm-dialog-icon.warning i {
+    @apply text-yellow-500 text-2xl;
+}
+
+.confirm-dialog-icon.success {
+    @apply bg-green-100;
+}
+
+.confirm-dialog-icon.success i {
+    @apply text-green-500 text-2xl;
+}
+
+.confirm-dialog-title {
+    @apply text-lg font-bold text-gray-800 mb-2;
+}
+
+.confirm-dialog-message {
+    @apply text-gray-500 text-sm mb-6;
+}
+
+/* ========================================
+   Form Validation States
+   ======================================== */
+
+.form-input.is-invalid,
+.form-select.is-invalid {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/10;
+}
+
+.form-input.is-valid,
+.form-select.is-valid {
+    @apply border-green-500 focus:border-green-500 focus:ring-green-500/10;
+}
+
+.form-error {
+    @apply text-xs text-red-500 mt-1 flex items-center gap-1;
+}
+
+.form-error i {
+    @apply text-xs;
+}
+
+.form-helper {
+    @apply text-xs text-gray-400 mt-1;
+}
+
+/* Required Field Indicator */
+.form-label.required::after {
+    content: '*';
+    @apply text-red-500 ml-1;
+}
+
+/* ========================================
+   Responsive Utilities
+   ======================================== */
+
+/* Hide on specific breakpoints */
+.hide-mobile {
+    @apply hidden sm:block;
+}
+
+.hide-tablet {
+    @apply sm:hidden md:block;
+}
+
+.hide-desktop {
+    @apply md:hidden;
+}
+
+.show-mobile-only {
+    @apply block sm:hidden;
+}
+
+/* Touch-friendly buttons for mobile */
+@media (max-width: 640px) {
+    .btn {
+        @apply min-h-[44px] px-4;
+    }
+    
+    .form-input,
+    .form-select {
+        @apply min-h-[44px] text-base;
+    }
+}
+
+/* Floating Action Button (Mobile) */
+.fab {
+    @apply fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-xl flex items-center justify-center z-40 transition-transform duration-200;
+}
+
+.fab:hover {
+    @apply scale-110;
+}
+
+.fab-gold {
+    @apply bg-gradient-to-r from-gold-500 to-gold-600 text-white;
+}
+
+/* Bottom Navigation (Mobile Alternative) */
+.bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-2 py-2 z-40 lg:hidden;
+}
+
+.bottom-nav-items {
+    @apply flex justify-around items-center;
+}
+
+.bottom-nav-item {
+    @apply flex flex-col items-center gap-1 px-3 py-2 rounded-lg text-gray-500 transition-colors;
+}
+
+.bottom-nav-item.active {
+    @apply text-gold-600 bg-gold-50;
+}
+
+.bottom-nav-item i {
+    @apply text-lg;
+}
+
+.bottom-nav-item span {
+    @apply text-xs;
+}
+
+/* ========================================
+   Status Indicator
+   ======================================== */
+
+.status-dot {
+    @apply w-2 h-2 rounded-full;
+}
+
+.status-dot.online {
+    @apply bg-green-500;
+}
+
+.status-dot.offline {
+    @apply bg-gray-400;
+}
+
+.status-dot.busy {
+    @apply bg-yellow-500;
+}
+
+/* ========================================
+   Swipeable Actions (Mobile)
+   ======================================== */
+
+.swipe-container {
+    @apply overflow-hidden;
+}
+
+.swipe-content {
+    @apply transition-transform duration-200;
+}
+
+.swipe-actions {
+    @apply absolute right-0 top-0 bottom-0 flex items-center;
+}
+
+.swipe-action-btn {
+    @apply w-16 h-full flex items-center justify-center text-white;
+}
+
+.swipe-action-btn.delete {
+    @apply bg-red-500;
+}
+
+.swipe-action-btn.edit {
+    @apply bg-blue-500;
+}
+
+/* ========================================
+   Pull to Refresh (Mobile)
+   ======================================== */
+
+.ptr-container {
+    @apply overflow-hidden;
+}
+
+.ptr-indicator {
+    @apply flex items-center justify-center py-4 text-gray-400;
+}
+
+/* ========================================
+   Dark Mode Header & Navigation
+   ======================================== */
+
+.dark header {
+    background-color: var(--bg-card);
+    @apply border-b;
+    border-color: var(--border-color);
+}
+
+.dark .data-table th {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.dark .data-table td {
+    border-color: var(--border-color);
+}
+
+.dark .data-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Dark Mode Toggle Switch */
+.theme-toggle {
+    @apply relative inline-flex items-center h-6 w-11 rounded-full cursor-pointer transition-colors duration-300;
+    background-color: #d1d5db;
+}
+
+.theme-toggle.active {
+    background-color: #f59e0b;
+}
+
+.theme-toggle .toggle-circle {
+    @apply absolute w-5 h-5 rounded-full bg-white shadow-md transition-transform duration-300;
+    left: 2px;
+}
+
+.theme-toggle.active .toggle-circle {
+    transform: translateX(20px);
+}
+
+/* Dark Mode Transitions */
+body, .main-content, .card, .stat-card, header, .form-input, .form-select {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ========================================
+   Export PDF Button Styles
+   ======================================== */
+
+.btn-pdf {
+    @apply bg-red-600 text-white;
+}
+
+.btn-pdf:hover {
+    @apply bg-red-700 shadow-lg shadow-red-500/30;
+}
+
+.btn-excel {
+    @apply bg-green-600 text-white;
+}
+
+.btn-excel:hover {
+    @apply bg-green-700 shadow-lg shadow-green-500/30;
 }

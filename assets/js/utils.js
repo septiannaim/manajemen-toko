@@ -170,6 +170,216 @@ const Utils = {
             console.error('Error removing from localStorage:', e);
             return false;
         }
+    },
+
+    /**
+     * Form validation
+     */
+    validateForm(formData, rules) {
+        const errors = {};
+        
+        for (const [field, fieldRules] of Object.entries(rules)) {
+            const value = formData[field];
+            
+            for (const rule of fieldRules) {
+                if (rule === 'required' && (!value || value.toString().trim() === '')) {
+                    errors[field] = 'Field ini wajib diisi';
+                    break;
+                }
+                
+                if (rule === 'email' && value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) {
+                        errors[field] = 'Format email tidak valid';
+                        break;
+                    }
+                }
+                
+                if (rule === 'phone' && value) {
+                    const phoneRegex = /^(\+62|62|0)8[1-9][0-9]{6,10}$/;
+                    if (!phoneRegex.test(value.replace(/\s/g, ''))) {
+                        errors[field] = 'Format nomor telepon tidak valid';
+                        break;
+                    }
+                }
+                
+                if (rule.startsWith('min:') && value) {
+                    const minLength = parseInt(rule.split(':')[1]);
+                    if (value.length < minLength) {
+                        errors[field] = `Minimal ${minLength} karakter`;
+                        break;
+                    }
+                }
+                
+                if (rule.startsWith('max:') && value) {
+                    const maxLength = parseInt(rule.split(':')[1]);
+                    if (value.length > maxLength) {
+                        errors[field] = `Maksimal ${maxLength} karakter`;
+                        break;
+                    }
+                }
+                
+                if (rule === 'numeric' && value) {
+                    if (isNaN(value) || isNaN(parseFloat(value))) {
+                        errors[field] = 'Harus berupa angka';
+                        break;
+                    }
+                }
+                
+                if (rule.startsWith('minValue:') && value) {
+                    const minValue = parseFloat(rule.split(':')[1]);
+                    if (parseFloat(value) < minValue) {
+                        errors[field] = `Nilai minimal ${minValue}`;
+                        break;
+                    }
+                }
+            }
+        }
+        
+        return {
+            isValid: Object.keys(errors).length === 0,
+            errors
+        };
+    },
+
+    /**
+     * Show form validation errors
+     */
+    showFormErrors(errors) {
+        // Clear previous errors
+        document.querySelectorAll('.form-input.is-invalid, .form-select.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
+        document.querySelectorAll('.form-error').forEach(el => el.remove());
+        
+        // Show new errors
+        for (const [field, message] of Object.entries(errors)) {
+            const input = document.getElementById(field);
+            if (input) {
+                input.classList.add('is-invalid');
+                
+                const errorEl = document.createElement('p');
+                errorEl.className = 'form-error';
+                errorEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                input.parentNode.appendChild(errorEl);
+            }
+        }
+    },
+
+    /**
+     * Clear form validation errors
+     */
+    clearFormErrors() {
+        document.querySelectorAll('.form-input.is-invalid, .form-select.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
+        document.querySelectorAll('.form-error').forEach(el => el.remove());
+    },
+
+    /**
+     * Create empty state HTML
+     */
+    createEmptyState(icon, title, description, actionButton = null) {
+        let buttonHtml = '';
+        if (actionButton) {
+            buttonHtml = `<button class="btn btn-gold" onclick="${actionButton.onclick}">
+                <i class="${actionButton.icon}"></i> ${actionButton.text}
+            </button>`;
+        }
+        
+        return `
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="${icon}"></i>
+                </div>
+                <h3 class="empty-state-title">${title}</h3>
+                <p class="empty-state-description">${description}</p>
+                ${buttonHtml}
+            </div>
+        `;
+    },
+
+    /**
+     * Create skeleton loading HTML
+     */
+    createSkeletonCard(count = 3) {
+        let html = '';
+        for (let i = 0; i < count; i++) {
+            html += `
+                <div class="skeleton-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="skeleton-avatar"></div>
+                        <div class="flex-1">
+                            <div class="skeleton-text w-3/4 mb-2"></div>
+                            <div class="skeleton-text-sm w-1/2"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-text mb-2"></div>
+                    <div class="skeleton-text w-2/3"></div>
+                </div>
+            `;
+        }
+        return html;
+    },
+
+    /**
+     * Create skeleton table rows
+     */
+    createSkeletonTableRows(cols = 5, rows = 5) {
+        let html = '';
+        for (let i = 0; i < rows; i++) {
+            html += '<tr>';
+            for (let j = 0; j < cols; j++) {
+                const width = ['w-20', 'w-32', 'w-24', 'w-16', 'w-28'][j % 5];
+                html += `<td><div class="skeleton-text ${width}"></div></td>`;
+            }
+            html += '</tr>';
+        }
+        return html;
+    },
+
+    /**
+     * Export data to CSV
+     */
+    exportToCSV(data, filename = 'export.csv') {
+        if (!data || !data.length) {
+            console.error('No data to export');
+            return;
+        }
+
+        const headers = Object.keys(data[0]);
+        const csvContent = [
+            headers.join(','),
+            ...data.map(row => headers.map(header => {
+                let cell = row[header] || '';
+                // Escape quotes and wrap in quotes if contains comma
+                if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"'))) {
+                    cell = `"${cell.replace(/"/g, '""')}"`;
+                }
+                return cell;
+            }).join(','))
+        ].join('\n');
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    },
+
+    /**
+     * Check if mobile device
+     */
+    isMobile() {
+        return window.innerWidth < 768;
+    },
+
+    /**
+     * Check if touch device
+     */
+    isTouchDevice() {
+        return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     }
 };
 

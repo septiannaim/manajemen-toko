@@ -59,15 +59,18 @@
                         <option>Pembelian</option>
                     </select>
                 </div>
-                <div class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
                     <button class="btn btn-gold">
                         <i class="fas fa-search"></i> Tampilkan
                     </button>
-                    <button class="btn btn-outline">
-                        <i class="fas fa-print"></i> Cetak
+                    <button class="btn btn-pdf" onclick="exportToPDF()">
+                        <i class="fas fa-file-pdf"></i> Export PDF
                     </button>
-                    <button class="btn btn-outline">
-                        <i class="fas fa-file-excel"></i> Export
+                    <button class="btn btn-excel" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel"></i> Export Excel
+                    </button>
+                    <button class="btn btn-outline" onclick="window.print()">
+                        <i class="fas fa-print"></i> Cetak
                     </button>
                 </div>
             </div>

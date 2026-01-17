@@ -11,14 +11,14 @@
                 <h3 class="font-bold text-gray-800 text-lg">Riwayat Transaksi</h3>
                 <div class="flex flex-col sm:flex-row gap-3">
                     <!-- Search -->
-                    <div class="relative">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
                         <input 
                             type="text" 
                             id="searchTransaction"
                             placeholder="Cari transaksi..." 
-                            class="form-input pl-10 w-full sm:w-64"
+                            class="form-input w-full sm:w-80"
                         >
-                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
                     </div>
                     <!-- Filter Type -->
                     <select class="form-select" id="filterType">
@@ -32,8 +32,8 @@
             </div>
         </div>
 
-        <!-- Table -->
-        <div class="overflow-x-auto">
+<!-- Desktop Table View -->
+        <div class="overflow-x-auto desktop-table-view">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -153,6 +153,130 @@
             </table>
         </div>
 
+        <!-- Mobile Card View -->
+        <div class="mobile-card-view p-4">
+            <!-- Transaction Card 1 -->
+            <div class="mobile-transaction-card">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="font-semibold text-gray-800">#TRX-001</span>
+                    <span class="badge badge-green">Jual</span>
+                </div>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Pelanggan</span>
+                        <span class="font-medium">Baruji</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Item</span>
+                        <span class="font-medium truncate ml-4 max-w-[150px]">Gelang Mainan Siem Verny</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Berat</span>
+                        <span class="font-medium">1.95 gr</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Total</span>
+                        <span class="font-bold text-yellow-600">Rp 1.375.000</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <i class="fas fa-calendar"></i>
+                        <span>06/03/2025</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                            <i class="fas fa-print"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction Card 2 -->
+            <div class="mobile-transaction-card">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="font-semibold text-gray-800">#TRX-002</span>
+                    <span class="badge badge-blue">Beli</span>
+                </div>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Pelanggan</span>
+                        <span class="font-medium">Siti Aminah</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Item</span>
+                        <span class="font-medium truncate ml-4 max-w-[150px]">Kalung Emas 22K</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Berat</span>
+                        <span class="font-medium">3.25 gr</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Total</span>
+                        <span class="font-bold text-yellow-600">Rp 2.850.000</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <i class="fas fa-calendar"></i>
+                        <span>06/03/2025</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                            <i class="fas fa-print"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction Card 3 -->
+            <div class="mobile-transaction-card">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="font-semibold text-gray-800">#TRX-003</span>
+                    <span class="badge badge-green">Jual</span>
+                </div>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Pelanggan</span>
+                        <span class="font-medium">Ahmad Yani</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Item</span>
+                        <span class="font-medium truncate ml-4 max-w-[150px]">Cincin Kawin</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Berat</span>
+                        <span class="font-medium">4.5 gr</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Total</span>
+                        <span class="font-bold text-yellow-600">Rp 5.200.000</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <i class="fas fa-calendar"></i>
+                        <span>06/03/2025</span>
+                        <span class="badge badge-yellow text-xs">Pending</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                            <i class="fas fa-print"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Pagination -->
         <div class="card-body border-t">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -164,8 +288,8 @@
                     <button class="pagination-btn active">1</button>
                     <button class="pagination-btn">2</button>
                     <button class="pagination-btn">3</button>
-                    <button class="pagination-btn">4</button>
-                    <button class="pagination-btn">5</button>
+                    <button class="pagination-btn hide-mobile">4</button>
+                    <button class="pagination-btn hide-mobile">5</button>
                     <button class="pagination-btn">
                         <i class="fas fa-chevron-right"></i>
                     </button>
