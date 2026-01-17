@@ -1,0 +1,232 @@
+<!-- ========================================
+     LAPORAN PAGE
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<div class="animate-fadeIn">
+    <!-- Report Type Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
+            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-yellow-200 transition-colors">
+                <i class="fas fa-calendar-day text-yellow-500 text-xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-800 mb-1">Laporan Harian</h3>
+            <p class="text-sm text-gray-500">Ringkasan transaksi hari ini</p>
+        </button>
+
+        <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-200 transition-colors">
+                <i class="fas fa-calendar-week text-blue-500 text-xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-800 mb-1">Laporan Mingguan</h3>
+            <p class="text-sm text-gray-500">Ringkasan transaksi 7 hari</p>
+        </button>
+
+        <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-200 transition-colors">
+                <i class="fas fa-calendar-alt text-green-500 text-xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-800 mb-1">Laporan Bulanan</h3>
+            <p class="text-sm text-gray-500">Ringkasan transaksi bulan ini</p>
+        </button>
+
+        <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
+            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-200 transition-colors">
+                <i class="fas fa-cog text-purple-500 text-xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-800 mb-1">Laporan Custom</h3>
+            <p class="text-sm text-gray-500">Pilih rentang tanggal</p>
+        </button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card mb-6">
+        <div class="card-body">
+            <div class="flex flex-col md:flex-row gap-4 items-end">
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Periode</label>
+                    <select class="form-select">
+                        <option>Maret 2025</option>
+                        <option>Februari 2025</option>
+                        <option>Januari 2025</option>
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Jenis Transaksi</label>
+                    <select class="form-select">
+                        <option>Semua</option>
+                        <option>Penjualan</option>
+                        <option>Pembelian</option>
+                    </select>
+                </div>
+                <div class="flex gap-2">
+                    <button class="btn btn-gold">
+                        <i class="fas fa-search"></i> Tampilkan
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-print"></i> Cetak
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-file-excel"></i> Export
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <!-- Penjualan -->
+        <div class="card">
+            <div class="card-header bg-gradient-to-r from-green-500 to-green-600">
+                <h3 class="font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-arrow-up"></i> Total Penjualan
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center py-4">
+                    <p class="text-3xl font-bold text-green-600">Rp 458.750.000</p>
+                    <p class="text-sm text-gray-500 mt-1">156 transaksi</p>
+                </div>
+                <div class="space-y-2 pt-4 border-t">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Rata-rata/hari</span>
+                        <span class="font-medium">Rp 15.291.667</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Tertinggi</span>
+                        <span class="font-medium">Rp 25.500.000</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Terendah</span>
+                        <span class="font-medium">Rp 850.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pembelian -->
+        <div class="card">
+            <div class="card-header bg-gradient-to-r from-blue-500 to-blue-600">
+                <h3 class="font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-arrow-down"></i> Total Pembelian
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center py-4">
+                    <p class="text-3xl font-bold text-blue-600">Rp 312.450.000</p>
+                    <p class="text-sm text-gray-500 mt-1">98 transaksi</p>
+                </div>
+                <div class="space-y-2 pt-4 border-t">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Rata-rata/hari</span>
+                        <span class="font-medium">Rp 10.415.000</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Tertinggi</span>
+                        <span class="font-medium">Rp 18.200.000</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Terendah</span>
+                        <span class="font-medium">Rp 500.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laba -->
+        <div class="card">
+            <div class="card-header bg-gradient-to-r from-yellow-500 to-yellow-600">
+                <h3 class="font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-coins"></i> Laba Kotor
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center py-4">
+                    <p class="text-3xl font-bold text-yellow-600">Rp 146.300.000</p>
+                    <p class="text-sm text-gray-500 mt-1">Margin: 31.9%</p>
+                </div>
+                <div class="space-y-2 pt-4 border-t">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Rata-rata/hari</span>
+                        <span class="font-medium">Rp 4.876.667</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">vs Bulan Lalu</span>
+                        <span class="font-medium text-green-500">+12.5%</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Target</span>
+                        <span class="font-medium">97% tercapai</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Breakdown Table -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="font-bold text-gray-800">Rincian Harian - Maret 2025</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Penjualan</th>
+                        <th>Pembelian</th>
+                        <th>Laba</th>
+                        <th>Transaksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>06/03/2025</td>
+                        <td class="text-green-600 font-medium">Rp 15.750.000</td>
+                        <td class="text-blue-600 font-medium">Rp 8.500.000</td>
+                        <td class="text-yellow-600 font-medium">Rp 7.250.000</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>05/03/2025</td>
+                        <td class="text-green-600 font-medium">Rp 12.300.000</td>
+                        <td class="text-blue-600 font-medium">Rp 6.800.000</td>
+                        <td class="text-yellow-600 font-medium">Rp 5.500.000</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td>04/03/2025</td>
+                        <td class="text-green-600 font-medium">Rp 18.500.000</td>
+                        <td class="text-blue-600 font-medium">Rp 10.200.000</td>
+                        <td class="text-yellow-600 font-medium">Rp 8.300.000</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>03/03/2025</td>
+                        <td class="text-green-600 font-medium">Rp 9.800.000</td>
+                        <td class="text-blue-600 font-medium">Rp 5.500.000</td>
+                        <td class="text-yellow-600 font-medium">Rp 4.300.000</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>02/03/2025</td>
+                        <td class="text-green-600 font-medium">Rp 14.200.000</td>
+                        <td class="text-blue-600 font-medium">Rp 7.900.000</td>
+                        <td class="text-yellow-600 font-medium">Rp 6.300.000</td>
+                        <td>7</td>
+                    </tr>
+                </tbody>
+                <tfoot class="bg-gray-50 font-bold">
+                    <tr>
+                        <td>Total</td>
+                        <td class="text-green-600">Rp 70.550.000</td>
+                        <td class="text-blue-600">Rp 38.900.000</td>
+                        <td class="text-yellow-600">Rp 31.650.000</td>
+                        <td>36</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>

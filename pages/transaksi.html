@@ -1,0 +1,176 @@
+<!-- ========================================
+     TRANSAKSI PAGE
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<div class="animate-fadeIn">
+    <div class="card">
+        <!-- Header with Filters -->
+        <div class="card-header">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <h3 class="font-bold text-gray-800 text-lg">Riwayat Transaksi</h3>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Search -->
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="searchTransaction"
+                            placeholder="Cari transaksi..." 
+                            class="form-input pl-10 w-full sm:w-64"
+                        >
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <!-- Filter Type -->
+                    <select class="form-select" id="filterType">
+                        <option value="">Semua Jenis</option>
+                        <option value="sell">Penjualan</option>
+                        <option value="buy">Pembelian</option>
+                    </select>
+                    <!-- Filter Date -->
+                    <input type="date" class="form-input" id="filterDate">
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>No. Nota</th>
+                        <th>Tanggal</th>
+                        <th>Pelanggan</th>
+                        <th>Jenis</th>
+                        <th>Item</th>
+                        <th>Berat</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-medium">#TRX-001</td>
+                        <td>06/03/2025</td>
+                        <td>Baruji</td>
+                        <td><span class="badge badge-green">Jual</span></td>
+                        <td>Gelang Mainan Siem Verny</td>
+                        <td>1.95 gr</td>
+                        <td class="font-medium">Rp 1.375.000</td>
+                        <td><span class="badge badge-blue">Selesai</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">#TRX-002</td>
+                        <td>06/03/2025</td>
+                        <td>Siti Aminah</td>
+                        <td><span class="badge badge-blue">Beli</span></td>
+                        <td>Kalung Emas 22K</td>
+                        <td>3.25 gr</td>
+                        <td class="font-medium">Rp 2.850.000</td>
+                        <td><span class="badge badge-blue">Selesai</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">#TRX-003</td>
+                        <td>06/03/2025</td>
+                        <td>Ahmad Yani</td>
+                        <td><span class="badge badge-green">Jual</span></td>
+                        <td>Cincin Kawin</td>
+                        <td>4.5 gr</td>
+                        <td class="font-medium">Rp 5.200.000</td>
+                        <td><span class="badge badge-yellow">Pending</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">#TRX-004</td>
+                        <td>05/03/2025</td>
+                        <td>Dewi Lestari</td>
+                        <td><span class="badge badge-green">Jual</span></td>
+                        <td>Anting Emas</td>
+                        <td>2.1 gr</td>
+                        <td class="font-medium">Rp 3.750.000</td>
+                        <td><span class="badge badge-blue">Selesai</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">#TRX-005</td>
+                        <td>05/03/2025</td>
+                        <td>Budi Santoso</td>
+                        <td><span class="badge badge-blue">Beli</span></td>
+                        <td>Gelang Rantai</td>
+                        <td>5.0 gr</td>
+                        <td class="font-medium">Rp 4.100.000</td>
+                        <td><span class="badge badge-blue">Selesai</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Lihat Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Cetak">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="card-body border-t">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">Menampilkan 1-5 dari 24 transaksi</p>
+                <div class="flex items-center gap-1">
+                    <button class="pagination-btn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">4</button>
+                    <button class="pagination-btn">5</button>
+                    <button class="pagination-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

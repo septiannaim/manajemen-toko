@@ -1,0 +1,87 @@
+<!-- ========================================
+     SIDEBAR COMPONENT
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<aside id="sidebar" class="sidebar">
+    <!-- Logo Section -->
+    <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-700">
+        <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center shadow-lg">
+            <i class="fas fa-gem text-white text-lg"></i>
+        </div>
+        <div>
+            <h1 class="font-bold text-lg text-white">TOKO EMAS</h1>
+            <p class="text-xs text-yellow-400 font-medium">RAMA - Puji Rahayu</p>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="px-4 py-6 flex-1 overflow-y-auto">
+        <ul class="space-y-1">
+            <li>
+                <a href="#" data-page="dashboard" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="transaksi" class="nav-link">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Transaksi</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="penjualan" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Penjualan</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="pembelian" class="nav-link">
+                    <i class="fas fa-store"></i>
+                    <span>Pembelian</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="stok" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Stok Barang</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="pelanggan" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Pelanggan</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="laporan" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-page="pengaturan" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- User Info Section -->
+    <div class="p-4 border-t border-gray-700">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                <i class="fas fa-user text-white"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="font-medium text-sm text-white truncate">Admin Toko</p>
+                <p class="text-xs text-gray-400 truncate">Puji Rahayu</p>
+            </div>
+            <button id="logoutBtn" class="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors" title="Logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+</aside>

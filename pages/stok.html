@@ -1,0 +1,227 @@
+<!-- ========================================
+     STOK PAGE
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<div class="animate-fadeIn">
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="stat-card border-l-yellow-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Total Stok</p>
+                    <p class="text-2xl font-bold text-gray-800">245.5 gr</p>
+                </div>
+                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-weight text-yellow-500 text-xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="stat-card border-l-blue-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Total Item</p>
+                    <p class="text-2xl font-bold text-gray-800">156</p>
+                </div>
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-boxes text-blue-500 text-xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="stat-card border-l-green-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Nilai Stok</p>
+                    <p class="text-2xl font-bold text-gray-800">Rp 285jt</p>
+                </div>
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-coins text-green-500 text-xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="stat-card border-l-red-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Stok Menipis</p>
+                    <p class="text-2xl font-bold text-gray-800">8</p>
+                </div>
+                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-exclamation-triangle text-red-500 text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="card">
+        <!-- Header -->
+        <div class="card-header">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <h3 class="font-bold text-gray-800 text-lg">Daftar Stok Barang</h3>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Search -->
+                    <div class="relative">
+                        <input type="text" placeholder="Cari barang..." class="form-input pl-10 w-full sm:w-64">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <!-- Filter Category -->
+                    <select class="form-select">
+                        <option value="">Semua Kategori</option>
+                        <option value="cincin">Cincin</option>
+                        <option value="gelang">Gelang</option>
+                        <option value="kalung">Kalung</option>
+                        <option value="anting">Anting</option>
+                        <option value="liontin">Liontin</option>
+                    </select>
+                    <!-- Add Button -->
+                    <button class="btn btn-gold">
+                        <i class="fas fa-plus"></i> Tambah Stok
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Nama Barang</th>
+                        <th>Kategori</th>
+                        <th>Kadar</th>
+                        <th>Berat</th>
+                        <th>Qty</th>
+                        <th>Harga Beli</th>
+                        <th>Harga Jual</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-medium">INV-001</td>
+                        <td>Cincin Kawin</td>
+                        <td><span class="badge badge-purple">Cincin</span></td>
+                        <td>22K</td>
+                        <td>2.5 gr</td>
+                        <td class="text-red-500 font-medium">2</td>
+                        <td>Rp 950.000/gr</td>
+                        <td>Rp 1.050.000/gr</td>
+                        <td><span class="badge badge-red">Kritis</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">INV-002</td>
+                        <td>Gelang Rantai</td>
+                        <td><span class="badge badge-blue">Gelang</span></td>
+                        <td>18K</td>
+                        <td>5.2 gr</td>
+                        <td class="text-orange-500 font-medium">3</td>
+                        <td>Rp 780.000/gr</td>
+                        <td>Rp 860.000/gr</td>
+                        <td><span class="badge badge-yellow">Rendah</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">INV-003</td>
+                        <td>Kalung Milo</td>
+                        <td><span class="badge badge-green">Kalung</span></td>
+                        <td>24K</td>
+                        <td>3.8 gr</td>
+                        <td>5</td>
+                        <td>Rp 1.050.000/gr</td>
+                        <td>Rp 1.150.000/gr</td>
+                        <td><span class="badge badge-green">Cukup</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">INV-004</td>
+                        <td>Anting Gantung</td>
+                        <td><span class="badge badge-pink">Anting</span></td>
+                        <td>22K</td>
+                        <td>1.2 gr</td>
+                        <td>8</td>
+                        <td>Rp 950.000/gr</td>
+                        <td>Rp 1.050.000/gr</td>
+                        <td><span class="badge badge-green">Cukup</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">INV-005</td>
+                        <td>Liontin Hati</td>
+                        <td><span class="badge badge-indigo">Liontin</span></td>
+                        <td>18K</td>
+                        <td>1.5 gr</td>
+                        <td>6</td>
+                        <td>Rp 780.000/gr</td>
+                        <td>Rp 860.000/gr</td>
+                        <td><span class="badge badge-green">Cukup</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="card-body border-t">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">Menampilkan 1-5 dari 156 item</p>
+                <div class="flex items-center gap-1">
+                    <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">...</button>
+                    <button class="pagination-btn">32</button>
+                    <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

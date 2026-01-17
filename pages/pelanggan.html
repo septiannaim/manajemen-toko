@@ -1,0 +1,230 @@
+<!-- ========================================
+     PELANGGAN PAGE
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<div class="animate-fadeIn">
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="stat-card border-l-blue-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Total Pelanggan</p>
+                    <p class="text-2xl font-bold text-gray-800">248</p>
+                </div>
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-users text-blue-500 text-xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="stat-card border-l-green-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Pelanggan Aktif</p>
+                    <p class="text-2xl font-bold text-gray-800">156</p>
+                </div>
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-check text-green-500 text-xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="stat-card border-l-yellow-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Pelanggan VIP</p>
+                    <p class="text-2xl font-bold text-gray-800">32</p>
+                </div>
+                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-crown text-yellow-500 text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="card">
+        <!-- Header -->
+        <div class="card-header">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <h3 class="font-bold text-gray-800 text-lg">Daftar Pelanggan</h3>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Search -->
+                    <div class="relative">
+                        <input type="text" placeholder="Cari pelanggan..." class="form-input pl-10 w-full sm:w-64">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <!-- Add Button -->
+                    <button class="btn btn-gold">
+                        <i class="fas fa-plus"></i> Tambah Pelanggan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>No. Telepon</th>
+                        <th>Alamat</th>
+                        <th>Total Transaksi</th>
+                        <th>Total Belanja</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-medium">CUS-001</td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-crown text-yellow-500 text-sm"></i>
+                                </div>
+                                <span>Baruji</span>
+                            </div>
+                        </td>
+                        <td>08123456789</td>
+                        <td>Jl. Merdeka No. 1</td>
+                        <td>5</td>
+                        <td class="font-medium">Rp 15.750.000</td>
+                        <td><span class="badge badge-yellow">VIP</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">CUS-002</td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-500 text-sm"></i>
+                                </div>
+                                <span>Siti Aminah</span>
+                            </div>
+                        </td>
+                        <td>08234567890</td>
+                        <td>Jl. Sudirman No. 45</td>
+                        <td>3</td>
+                        <td class="font-medium">Rp 8.500.000</td>
+                        <td><span class="badge badge-green">Aktif</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">CUS-003</td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-crown text-yellow-500 text-sm"></i>
+                                </div>
+                                <span>Ahmad Yani</span>
+                            </div>
+                        </td>
+                        <td>08345678901</td>
+                        <td>Jl. Gatot Subroto No. 12</td>
+                        <td>7</td>
+                        <td class="font-medium">Rp 25.000.000</td>
+                        <td><span class="badge badge-yellow">VIP</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">CUS-004</td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-500 text-sm"></i>
+                                </div>
+                                <span>Dewi Lestari</span>
+                            </div>
+                        </td>
+                        <td>08456789012</td>
+                        <td>Jl. Diponegoro No. 78</td>
+                        <td>2</td>
+                        <td class="font-medium">Rp 4.200.000</td>
+                        <td><span class="badge badge-green">Aktif</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">CUS-005</td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-500 text-sm"></i>
+                                </div>
+                                <span>Budi Santoso</span>
+                            </div>
+                        </td>
+                        <td>08567890123</td>
+                        <td>Jl. Ahmad Yani No. 56</td>
+                        <td>4</td>
+                        <td class="font-medium">Rp 12.300.000</td>
+                        <td><span class="badge badge-green">Aktif</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg" title="Detail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 text-green-500 hover:bg-green-50 rounded-lg" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="card-body border-t">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">Menampilkan 1-5 dari 248 pelanggan</p>
+                <div class="flex items-center gap-1">
+                    <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">...</button>
+                    <button class="pagination-btn">50</button>
+                    <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

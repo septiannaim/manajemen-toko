@@ -1,0 +1,182 @@
+<!-- ========================================
+     PENJUALAN PAGE
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<div class="animate-fadeIn">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Form Section -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Customer Info -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-user text-yellow-500"></i> Data Pembeli
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Pembeli</label>
+                            <input type="text" id="customerName" class="form-input" placeholder="Masukkan nama pembeli">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label>
+                            <input type="tel" id="customerPhone" class="form-input" placeholder="08xxxxxxxxxx">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
+                            <input type="text" id="customerAddress" class="form-input" placeholder="Alamat pembeli (opsional)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item Details -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-gem text-yellow-500"></i> Detail Barang
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama/Jenis Barang</label>
+                            <input type="text" id="itemName" class="form-input" placeholder="Contoh: Gelang Mainan Siem Verny">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Kadar Emas</label>
+                            <select id="itemKarat" class="form-select">
+                                <option value="24K">24 Karat (99.9%)</option>
+                                <option value="22K" selected>22 Karat (91.6%)</option>
+                                <option value="18K">18 Karat (75%)</option>
+                                <option value="16K">16 Karat (66.6%)</option>
+                                <option value="14K">14 Karat (58.5%)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Berat (gram)</label>
+                            <input type="number" id="itemWeight" class="form-input" placeholder="0.00" step="0.01" min="0">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Harga per Gram</label>
+                            <input type="text" id="pricePerGram" class="form-input bg-gray-50" value="Rp 1.050.000" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Ongkos Kerja</label>
+                            <input type="number" id="laborCost" class="form-input" placeholder="0" value="50000">
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t">
+                        <button type="button" class="btn btn-outline w-full sm:w-auto">
+                            <i class="fas fa-plus"></i> Tambah Item Lain
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-money-bill-wave text-yellow-500"></i> Pembayaran
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Metode Pembayaran</label>
+                            <select id="paymentMethod" class="form-select">
+                                <option value="cash">Tunai</option>
+                                <option value="transfer">Transfer Bank</option>
+                                <option value="debit">Kartu Debit</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Bayar</label>
+                            <input type="number" id="paymentAmount" class="form-input" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Catatan</label>
+                        <textarea id="notes" class="form-input" rows="2" placeholder="Catatan tambahan (opsional)"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="space-y-6">
+            <!-- Price Summary -->
+            <div class="card">
+                <div class="card-header bg-gradient-to-r from-yellow-500 to-yellow-600">
+                    <h3 class="font-bold text-white flex items-center gap-2">
+                        <i class="fas fa-receipt"></i> Ringkasan Nota
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">No. Nota</span>
+                            <span class="font-medium">#TRX250306001</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Tanggal</span>
+                            <span class="font-medium">06/03/2025</span>
+                        </div>
+                        <hr>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Harga Emas</span>
+                            <span class="font-medium">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Ongkos Kerja</span>
+                            <span class="font-medium">Rp 50.000</span>
+                        </div>
+                        <hr>
+                        <div class="flex justify-between text-lg font-bold">
+                            <span>Total</span>
+                            <span id="totalPrice" class="text-yellow-600">Rp 0</span>
+                        </div>
+                        <hr>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Bayar</span>
+                            <span class="font-medium">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Kembalian</span>
+                            <span class="font-medium text-green-600">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <button type="button" class="btn btn-gold w-full py-3">
+                    <i class="fas fa-save"></i> Simpan & Cetak Nota
+                </button>
+                <button type="button" class="btn btn-outline w-full">
+                    <i class="fas fa-save"></i> Simpan Tanpa Cetak
+                </button>
+                <button type="button" class="btn btn-outline w-full text-red-500 border-red-200 hover:bg-red-50">
+                    <i class="fas fa-times"></i> Batalkan
+                </button>
+            </div>
+
+            <!-- Info Box -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 class="font-medium text-blue-800 flex items-center gap-2 mb-2">
+                    <i class="fas fa-info-circle"></i> Informasi
+                </h4>
+                <ul class="text-sm text-blue-700 space-y-1">
+                    <li>• Pastikan data pembeli sudah benar</li>
+                    <li>• Periksa kembali berat dan kadar emas</li>
+                    <li>• Nota akan dicetak setelah transaksi disimpan</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

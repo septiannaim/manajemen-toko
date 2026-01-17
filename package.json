@@ -1,0 +1,42 @@
+{
+  "name": "manajemen-toko",
+  "version": "1.0.0",
+  "description": "Aplikasi web modern untuk mengelola pembukuan toko emas dengan fitur lengkap untuk transaksi penjualan, pembelian, manajemen stok, dan laporan keuangan.",
+  "type": "module",
+  "scripts": {
+    "css": "npx @tailwindcss/cli -i ./assets/css/main.css -o ./assets/css/styles.css",
+    "css:watch": "npx @tailwindcss/cli -i ./assets/css/main.css -o ./assets/css/styles.css --watch",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18",
+    "vite": "^7.3.1"
+  },
+  "main": "vite.config.js",
+  "dependencies": {
+    "detect-libc": "^2.1.2",
+    "enhanced-resolve": "^5.18.4",
+    "esbuild": "^0.27.2",
+    "fdir": "^6.5.0",
+    "graceful-fs": "^4.2.11",
+    "jiti": "^2.6.1",
+    "lightningcss": "^1.30.2",
+    "lightningcss-win32-x64-msvc": "^1.30.2",
+    "magic-string": "^0.30.21",
+    "nanoid": "^3.3.11",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.3",
+    "postcss": "^8.5.6",
+    "rollup": "^4.55.1",
+    "source-map-js": "^1.2.1",
+    "tapable": "^2.3.0",
+    "tinyglobby": "^0.2.15"
+  }
+}

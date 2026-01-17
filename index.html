@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Emas RAMA - Sistem Pembukuan</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    
+    <!-- Tailwind CSS (Built) -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-700">
+            <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center shadow-lg">
+                <i class="fas fa-gem text-white text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg text-white">TOKO EMAS</h1>
+                <p class="text-xs text-yellow-400 font-medium">RAMA - Puji Rahayu</p>
+            </div>
+        </div>
+
+        <nav class="px-4 py-6 flex-1 overflow-y-auto">
+            <ul class="space-y-1">
+                <li><a href="#" data-page="dashboard" class="nav-link active"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+                <li><a href="#" data-page="transaksi" class="nav-link"><i class="fas fa-exchange-alt"></i><span>Transaksi</span></a></li>
+                <li><a href="#" data-page="penjualan" class="nav-link"><i class="fas fa-shopping-cart"></i><span>Penjualan</span></a></li>
+                <li><a href="#" data-page="pembelian" class="nav-link"><i class="fas fa-store"></i><span>Pembelian</span></a></li>
+                <li><a href="#" data-page="stok" class="nav-link"><i class="fas fa-boxes"></i><span>Stok Barang</span></a></li>
+                <li><a href="#" data-page="pelanggan" class="nav-link"><i class="fas fa-users"></i><span>Pelanggan</span></a></li>
+                <li><a href="#" data-page="laporan" class="nav-link"><i class="fas fa-chart-bar"></i><span>Laporan</span></a></li>
+                <li><a href="#" data-page="pengaturan" class="nav-link"><i class="fas fa-cog"></i><span>Pengaturan</span></a></li>
+            </ul>
+        </nav>
+
+        <div class="p-4 border-t border-gray-700">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-white"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-medium text-sm text-white truncate">Admin Toko</p>
+                    <p class="text-xs text-gray-400 truncate">Puji Rahayu</p>
+                </div>
+                <button id="logoutBtn" class="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-30">
+            <div class="flex items-center justify-between px-4 md:px-6 py-4">
+                <div class="flex items-center gap-4">
+                    <button id="sidebarToggle" class="lg:hidden p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div>
+                        <h2 id="pageTitle" class="text-lg md:text-xl font-bold text-gray-800">Dashboard</h2>
+                        <p id="pageSubtitle" class="text-xs md:text-sm text-gray-500 hidden sm:block">Selamat datang di Sistem Pembukuan Toko Emas</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 md:gap-4">
+                    <div class="hidden md:flex items-center gap-2 bg-gradient-to-r from-yellow-50 to-amber-50 px-4 py-2 rounded-lg border border-yellow-200">
+                        <i class="fas fa-coins text-yellow-500"></i>
+                        <div>
+                            <p class="text-xs text-gray-500">Harga Emas 24K</p>
+                            <p id="goldPriceDisplay" class="font-bold text-yellow-600">Rp 1.150.000</p>
+                        </div>
+                    </div>
+                    <button class="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+                        <i class="fas fa-bell text-lg md:text-xl"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="hidden sm:block text-right">
+                        <p id="currentDate" class="text-xs md:text-sm font-medium text-gray-800">-</p>
+                        <p id="currentTime" class="text-xs text-gray-500">-</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Container -->
+        <div id="page-container" class="p-4 md:p-6">
+            <!-- Pages will be shown/hidden here -->
+        </div>
+    </main>
+
+    <!-- Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-3 max-w-sm"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl p-8 shadow-2xl flex flex-col items-center gap-4">
+            <div class="relative">
+                <div class="w-16 h-16 border-4 border-gold-200 rounded-full"></div>
+                <div class="w-16 h-16 border-4 border-gold-500 border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
+            </div>
+            <p id="loading-text" class="text-gray-600 font-medium">Memuat...</p>
+        </div>
+    </div>
+
+    <!-- Alert/Confirm Modal -->
+    <div id="alert-modal" class="modal-backdrop">
+        <div class="modal max-w-md">
+            <div class="p-6 text-center">
+                <div id="alert-icon" class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i id="alert-icon-i" class="fas text-3xl"></i>
+                </div>
+                <h3 id="alert-title" class="text-xl font-bold text-gray-800 mb-2"></h3>
+                <p id="alert-message" class="text-gray-600 mb-6"></p>
+                <div id="alert-buttons" class="flex gap-3 justify-center">
+                    <!-- Buttons will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         PAGE: DASHBOARD
+         ============================================================ -->
+    <template id="page-dashboard">
+        <div class="animate-fadeIn">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6">
+                <div class="stat-card border-l-yellow-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Penjualan Hari Ini</p>
+                            <p class="text-xl md:text-2xl font-bold text-gray-800">Rp 15.750.000</p>
+                            <p class="text-xs text-green-500 mt-1"><i class="fas fa-arrow-up"></i> 12% dari kemarin</p>
+                        </div>
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-chart-line text-yellow-500 text-lg md:text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card border-l-blue-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Pembelian Hari Ini</p>
+                            <p class="text-xl md:text-2xl font-bold text-gray-800">Rp 8.500.000</p>
+                            <p class="text-xs text-blue-500 mt-1"><i class="fas fa-arrow-down"></i> 5% dari kemarin</p>
+                        </div>
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-blue-500 text-lg md:text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card border-l-green-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Total Transaksi</p>
+                            <p class="text-xl md:text-2xl font-bold text-gray-800">24</p>
+                            <p class="text-xs text-green-500 mt-1"><i class="fas fa-check-circle"></i> 3 pending</p>
+                        </div>
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-receipt text-green-500 text-lg md:text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card border-l-purple-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Stok Emas</p>
+                            <p class="text-xl md:text-2xl font-bold text-gray-800">245.5 gr</p>
+                            <p class="text-xs text-purple-500 mt-1"><i class="fas fa-gem"></i> 156 item</p>
+                        </div>
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-cubes text-purple-500 text-lg md:text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
+                <button data-page="penjualan" class="quick-action-btn bg-gradient-to-r from-yellow-500 to-yellow-600">
+                    <i class="fas fa-plus-circle"></i>
+                    <span class="text-sm font-medium">Penjualan Baru</span>
+                </button>
+                <button data-page="pembelian" class="quick-action-btn bg-gradient-to-r from-blue-500 to-blue-600">
+                    <i class="fas fa-store"></i>
+                    <span class="text-sm font-medium">Beli dari Pelanggan</span>
+                </button>
+                <button data-page="stok" class="quick-action-btn bg-gradient-to-r from-green-500 to-green-600">
+                    <i class="fas fa-boxes"></i>
+                    <span class="text-sm font-medium">Cek Stok</span>
+                </button>
+                <button data-page="laporan" class="quick-action-btn bg-gradient-to-r from-purple-500 to-purple-600">
+                    <i class="fas fa-file-alt"></i>
+                    <span class="text-sm font-medium">Cetak Laporan</span>
+                </button>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Recent Transactions -->
+                <div class="lg:col-span-2 card">
+                    <div class="card-header">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-gray-800">Transaksi Terbaru</h3>
+                            <a href="#" data-page="transaksi" class="text-yellow-500 hover:text-yellow-600 text-sm font-medium">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>No. Nota</th><th>Pelanggan</th><th>Jenis</th><th>Total</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-medium">#TRX-001</td>
+                                    <td>Baruji</td>
+                                    <td><span class="badge badge-green">Jual</span></td>
+                                    <td class="font-medium">Rp 1.375.000</td>
+                                    <td><span class="badge badge-blue">Selesai</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#TRX-002</td>
+                                    <td>Siti Aminah</td>
+                                    <td><span class="badge badge-blue">Beli</span></td>
+                                    <td class="font-medium">Rp 2.850.000</td>
+                                    <td><span class="badge badge-blue">Selesai</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#TRX-003</td>
+                                    <td>Ahmad Yani</td>
+                                    <td><span class="badge badge-green">Jual</span></td>
+                                    <td class="font-medium">Rp 5.200.000</td>
+                                    <td><span class="badge badge-yellow">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#TRX-004</td>
+                                    <td>Dewi Lestari</td>
+                                    <td><span class="badge badge-green">Jual</span></td>
+                                    <td class="font-medium">Rp 3.750.000</td>
+                                    <td><span class="badge badge-blue">Selesai</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium">#TRX-005</td>
+                                    <td>Budi Santoso</td>
+                                    <td><span class="badge badge-blue">Beli</span></td>
+                                    <td class="font-medium">Rp 4.100.000</td>
+                                    <td><span class="badge badge-blue">Selesai</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sidebar Widgets -->
+                <div class="space-y-6">
+                    <!-- Gold Price Card -->
+                    <div class="price-card">
+                        <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fas fa-coins"></i> Harga Emas Hari Ini</h3>
+                        <div class="space-y-2">
+                            <div class="price-item"><span>Emas 24K</span><span class="font-bold">Rp 1.150.000/gr</span></div>
+                            <div class="price-item"><span>Emas 22K</span><span class="font-bold">Rp 1.050.000/gr</span></div>
+                            <div class="price-item"><span>Emas 18K</span><span class="font-bold">Rp 860.000/gr</span></div>
+                            <div class="price-item"><span>Emas 16K</span><span class="font-bold">Rp 765.000/gr</span></div>
+                        </div>
+                        <button data-page="pengaturan" class="w-full mt-4 bg-white text-yellow-600 font-medium py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-edit"></i> Update Harga
+                        </button>
+                    </div>
+
+                    <!-- Low Stock Alert -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-exclamation-triangle text-orange-500"></i> Stok Menipis</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="stock-alert-item critical">
+                                <div><h4 class="font-medium text-sm">Cincin Kawin 22K</h4><p class="text-xs text-gray-500">Sisa 2 pcs</p></div>
+                                <span class="text-xs font-medium text-red-500">Kritis</span>
+                            </div>
+                            <div class="stock-alert-item low">
+                                <div><h4 class="font-medium text-sm">Gelang Rantai 18K</h4><p class="text-xs text-gray-500">Sisa 3 pcs</p></div>
+                                <span class="text-xs font-medium text-orange-500">Rendah</span>
+                            </div>
+                            <div class="stock-alert-item warning">
+                                <div><h4 class="font-medium text-sm">Kalung Milo 24K</h4><p class="text-xs text-gray-500">Sisa 5 pcs</p></div>
+                                <span class="text-xs font-medium text-yellow-600">Perlu Restock</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         PAGE: TRANSAKSI
+         ============================================================ -->
+    <template id="page-transaksi">
+        <div class="animate-fadeIn">
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <h3 class="font-bold text-gray-800 text-lg">Riwayat Transaksi</h3>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative">
+                                <input type="text" placeholder="Cari transaksi..." class="form-input pl-10 w-full sm:w-64">
+                                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                            <select class="form-select">
+                                <option>Semua Jenis</option>
+                                <option>Penjualan</option>
+                                <option>Pembelian</option>
+                            </select>
+                            <input type="date" class="form-input">
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>No. Nota</th><th>Tanggal</th><th>Pelanggan</th><th>Jenis</th><th>Item</th><th>Berat</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">#TRX-001</td><td>16/01/2026</td><td>Baruji</td>
+                                <td><span class="badge badge-green">Jual</span></td>
+                                <td>Gelang Mainan Siem Verny</td><td>1.95 gr</td>
+                                <td class="font-medium">Rp 1.375.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                                <td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-print"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-002</td><td>16/01/2026</td><td>Siti Aminah</td>
+                                <td><span class="badge badge-blue">Beli</span></td>
+                                <td>Kalung Emas 22K</td><td>3.25 gr</td>
+                                <td class="font-medium">Rp 2.850.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                                <td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-print"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-003</td><td>15/01/2026</td><td>Ahmad Yani</td>
+                                <td><span class="badge badge-green">Jual</span></td>
+                                <td>Cincin Kawin</td><td>4.5 gr</td>
+                                <td class="font-medium">Rp 5.200.000</td>
+                                <td><span class="badge badge-yellow">Pending</span></td>
+                                <td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-print"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-004</td><td>15/01/2026</td><td>Dewi Lestari</td>
+                                <td><span class="badge badge-green">Jual</span></td>
+                                <td>Anting Emas</td><td>2.1 gr</td>
+                                <td class="font-medium">Rp 3.750.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                                <td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-print"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-005</td><td>14/01/2026</td><td>Budi Santoso</td>
+                                <td><span class="badge badge-blue">Beli</span></td>
+                                <td>Gelang Rantai</td><td>5.0 gr</td>
+                                <td class="font-medium">Rp 4.100.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                                <td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-print"></i></button></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-body border-t border-gray-100">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-sm text-gray-500">Menampilkan 1-5 dari 24 transaksi</p>
+                        <div class="flex items-center gap-1">
+                            <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">4</button>
+                            <button class="pagination-btn">5</button>
+                            <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         PAGE: PENJUALAN
+         ============================================================ -->
+    <template id="page-penjualan">
+        <div class="animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Customer Info -->
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-user text-yellow-500"></i> Data Pembeli</h3></div>
+                        <div class="card-body">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Pembeli</label><input type="text" class="form-input" placeholder="Masukkan nama pembeli"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label><input type="tel" class="form-input" placeholder="08xxxxxxxxxx"></div>
+                                <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label><input type="text" class="form-input" placeholder="Alamat pembeli (opsional)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item Details -->
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-gem text-yellow-500"></i> Detail Barang</h3></div>
+                        <div class="card-body">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Nama/Jenis Barang</label><input type="text" id="itemName" class="form-input" placeholder="Contoh: Gelang Mainan Siem Verny"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Kadar Emas</label>
+                                    <select id="itemKarat" class="form-select">
+                                        <option value="24K">24 Karat (99.9%)</option>
+                                        <option value="22K" selected>22 Karat (91.6%)</option>
+                                        <option value="18K">18 Karat (75%)</option>
+                                        <option value="16K">16 Karat (66.6%)</option>
+                                    </select>
+                                </div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Berat (gram)</label><input type="number" id="itemWeight" class="form-input" placeholder="0.00" step="0.01" min="0"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Harga per Gram</label><input type="text" id="pricePerGram" class="form-input bg-gray-50" value="Rp 1.050.000" readonly></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Ongkos Kerja</label><input type="number" id="laborCost" class="form-input" placeholder="0" value="50000"></div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t"><button type="button" class="btn btn-outline"><i class="fas fa-plus"></i> Tambah Item Lain</button></div>
+                        </div>
+                    </div>
+
+                    <!-- Payment -->
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-money-bill-wave text-yellow-500"></i> Pembayaran</h3></div>
+                        <div class="card-body">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Metode Pembayaran</label>
+                                    <select class="form-select"><option>Tunai</option><option>Transfer Bank</option><option>Kartu Debit</option></select>
+                                </div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Bayar</label><input type="number" class="form-input" placeholder="0"></div>
+                            </div>
+                            <div class="mt-4"><label class="block text-sm font-medium text-gray-700 mb-1">Catatan</label><textarea class="form-input" rows="2" placeholder="Catatan tambahan (opsional)"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="space-y-6">
+                    <div class="card">
+                        <div class="card-header bg-gradient-to-r from-yellow-500 to-yellow-600"><h3 class="font-bold text-white flex items-center gap-2"><i class="fas fa-receipt"></i> Ringkasan Nota</h3></div>
+                        <div class="card-body">
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">No. Nota</span><span class="font-medium">#TRX260116001</span></div>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Tanggal</span><span class="font-medium">16/01/2026</span></div>
+                                <hr>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Harga Emas</span><span class="font-medium">Rp 0</span></div>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Ongkos Kerja</span><span class="font-medium">Rp 50.000</span></div>
+                                <hr>
+                                <div class="flex justify-between text-lg font-bold"><span>Total</span><span id="totalPrice" class="text-yellow-600">Rp 0</span></div>
+                                <hr>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Bayar</span><span class="font-medium">Rp 0</span></div>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Kembalian</span><span class="font-medium text-green-600">Rp 0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <button type="button" class="btn btn-gold w-full py-3"><i class="fas fa-save"></i> Simpan & Cetak Nota</button>
+                        <button type="button" class="btn btn-outline w-full"><i class="fas fa-save"></i> Simpan Tanpa Cetak</button>
+                        <button type="button" class="btn btn-outline w-full text-red-500 border-red-200 hover:bg-red-50"><i class="fas fa-times"></i> Batalkan</button>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 class="font-medium text-blue-800 flex items-center gap-2 mb-2"><i class="fas fa-info-circle"></i> Informasi</h4>
+                        <ul class="text-sm text-blue-700 space-y-1">
+                            <li>• Pastikan data pembeli sudah benar</li>
+                            <li>• Periksa kembali berat dan kadar emas</li>
+                            <li>• Nota akan dicetak setelah transaksi disimpan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         PAGE: PEMBELIAN
+         ============================================================ -->
+    <template id="page-pembelian">
+        <div class="animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-user text-blue-500"></i> Data Penjual</h3></div>
+                        <div class="card-body">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Penjual</label><input type="text" class="form-input" placeholder="Masukkan nama penjual"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">No. KTP</label><input type="text" class="form-input" placeholder="Nomor KTP penjual"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label><input type="tel" class="form-input" placeholder="08xxxxxxxxxx"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label><input type="text" class="form-input" placeholder="Alamat penjual"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-gem text-blue-500"></i> Detail Barang yang Dibeli</h3></div>
+                        <div class="card-body">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Nama/Jenis Barang</label><input type="text" class="form-input" placeholder="Contoh: Kalung Emas Tua"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Kadar Emas (Estimasi)</label>
+                                    <select class="form-select"><option value="24K">24 Karat</option><option value="22K" selected>22 Karat</option><option value="18K">18 Karat</option><option value="16K">16 Karat</option><option value="unknown">Belum Diketahui</option></select>
+                                </div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Berat (gram)</label><input type="number" class="form-input" placeholder="0.00" step="0.01" min="0"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Harga Beli per Gram</label><input type="number" class="form-input" placeholder="0"><p class="text-xs text-gray-500 mt-1">Harga pasar: Rp 950.000/gr (22K)</p></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Kondisi Barang</label><select class="form-select"><option>Baik</option><option>Cukup Baik</option><option>Perlu Perbaikan</option></select></div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t"><button type="button" class="btn btn-outline"><i class="fas fa-plus"></i> Tambah Item Lain</button></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-check-circle text-blue-500"></i> Verifikasi</h3></div>
+                        <div class="card-body">
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 text-blue-500 rounded"><span class="text-sm text-gray-700">Barang sudah diuji keasliannya</span></label>
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 text-blue-500 rounded"><span class="text-sm text-gray-700">Berat sudah ditimbang dengan akurat</span></label>
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="w-5 h-5 text-blue-500 rounded"><span class="text-sm text-gray-700">Identitas penjual sudah diverifikasi</span></label>
+                            </div>
+                            <div class="mt-4"><label class="block text-sm font-medium text-gray-700 mb-1">Catatan</label><textarea class="form-input" rows="2" placeholder="Catatan tambahan (opsional)"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="card">
+                        <div class="card-header bg-gradient-to-r from-blue-500 to-blue-600"><h3 class="font-bold text-white flex items-center gap-2"><i class="fas fa-receipt"></i> Ringkasan Pembelian</h3></div>
+                        <div class="card-body">
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">No. Transaksi</span><span class="font-medium">#BUY260116001</span></div>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Tanggal</span><span class="font-medium">16/01/2026</span></div>
+                                <hr>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Total Berat</span><span class="font-medium">0 gram</span></div>
+                                <div class="flex justify-between text-sm"><span class="text-gray-600">Jumlah Item</span><span class="font-medium">0 item</span></div>
+                                <hr>
+                                <div class="flex justify-between text-lg font-bold"><span>Total Bayar</span><span class="text-blue-600">Rp 0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <button type="button" class="btn btn-blue w-full py-3"><i class="fas fa-save"></i> Simpan & Cetak Bukti</button>
+                        <button type="button" class="btn btn-outline w-full"><i class="fas fa-save"></i> Simpan Tanpa Cetak</button>
+                        <button type="button" class="btn btn-outline w-full text-red-500 border-red-200 hover:bg-red-50"><i class="fas fa-times"></i> Batalkan</button>
+                    </div>
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h4 class="font-medium text-yellow-800 flex items-center gap-2 mb-2"><i class="fas fa-exclamation-triangle"></i> Perhatian</h4>
+                        <ul class="text-sm text-yellow-700 space-y-1">
+                            <li>• Pastikan identitas penjual valid</li>
+                            <li>• Lakukan uji keaslian emas</li>
+                            <li>• Simpan bukti transaksi dengan baik</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h4 class="font-medium text-gray-800">Referensi Harga Beli</h4></div>
+                        <div class="card-body text-sm">
+                            <div class="space-y-2">
+                                <div class="flex justify-between"><span class="text-gray-600">24K</span><span class="font-medium">Rp 1.050.000/gr</span></div>
+                                <div class="flex justify-between"><span class="text-gray-600">22K</span><span class="font-medium">Rp 950.000/gr</span></div>
+                                <div class="flex justify-between"><span class="text-gray-600">18K</span><span class="font-medium">Rp 780.000/gr</span></div>
+                                <div class="flex justify-between"><span class="text-gray-600">16K</span><span class="font-medium">Rp 690.000/gr</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         PAGE: STOK
+         ============================================================ -->
+    <template id="page-stok">
+        <div class="animate-fadeIn">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="stat-card border-l-yellow-500"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500">Total Stok</p><p class="text-2xl font-bold text-gray-800">245.5 gr</p></div><div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center"><i class="fas fa-weight text-yellow-500 text-xl"></i></div></div></div>
+                <div class="stat-card border-l-blue-500"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500">Total Item</p><p class="text-2xl font-bold text-gray-800">156</p></div><div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center"><i class="fas fa-boxes text-blue-500 text-xl"></i></div></div></div>
+                <div class="stat-card border-l-green-500"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500">Nilai Stok</p><p class="text-2xl font-bold text-gray-800">Rp 285jt</p></div><div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center"><i class="fas fa-coins text-green-500 text-xl"></i></div></div></div>
+                <div class="stat-card border-l-red-500"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500">Stok Menipis</p><p class="text-2xl font-bold text-gray-800">8</p></div><div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center"><i class="fas fa-exclamation-triangle text-red-500 text-xl"></i></div></div></div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <h3 class="font-bold text-gray-800 text-lg">Daftar Stok Barang</h3>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative"><input type="text" placeholder="Cari barang..." class="form-input pl-10 w-full sm:w-64"><i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i></div>
+                            <select class="form-select"><option>Semua Kategori</option><option>Cincin</option><option>Gelang</option><option>Kalung</option><option>Anting</option></select>
+                            <button class="btn btn-gold"><i class="fas fa-plus"></i> Tambah Stok</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table">
+                        <thead><tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Kadar</th><th>Berat</th><th>Qty</th><th>Harga Jual</th><th>Status</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                            <tr><td class="font-medium">INV-001</td><td>Cincin Kawin</td><td><span class="badge badge-purple">Cincin</span></td><td>22K</td><td>2.5 gr</td><td class="text-red-500 font-medium">2</td><td>Rp 1.050.000/gr</td><td><span class="badge badge-red">Kritis</span></td><td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-edit"></i></button><button class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><i class="fas fa-trash"></i></button></div></td></tr>
+                            <tr><td class="font-medium">INV-002</td><td>Gelang Rantai</td><td><span class="badge badge-blue">Gelang</span></td><td>18K</td><td>5.2 gr</td><td class="text-orange-500 font-medium">3</td><td>Rp 860.000/gr</td><td><span class="badge badge-yellow">Rendah</span></td><td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-edit"></i></button><button class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><i class="fas fa-trash"></i></button></div></td></tr>
+                            <tr><td class="font-medium">INV-003</td><td>Kalung Milo</td><td><span class="badge badge-green">Kalung</span></td><td>24K</td><td>3.8 gr</td><td>5</td><td>Rp 1.150.000/gr</td><td><span class="badge badge-green">Cukup</span></td><td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-edit"></i></button><button class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><i class="fas fa-trash"></i></button></div></td></tr>
+                            <tr><td class="font-medium">INV-004</td><td>Anting Gantung</td><td><span class="badge badge-pink">Anting</span></td><td>22K</td><td>1.2 gr</td><td>8</td><td>Rp 1.050.000/gr</td><td><span class="badge badge-green">Cukup</span></td><td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-edit"></i></button><button class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><i class="fas fa-trash"></i></button></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-body border-t border-gray-100">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-sm text-gray-500">Menampilkan 1-4 dari 156 item</p>
+                        <div class="flex items-center gap-1">
+                            <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         PAGE: PELANGGAN
+         ============================================================ -->
+    <template id="page-pelanggan">
+        <div class="animate-fadeIn">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="stat-card border-l-blue-500"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500">Total Pelanggan</p><p class="text-2xl font-bold text-gray-800">248</p></div><div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center"><i class="fas fa-users text-blue-500 text-xl"></i></div></div></div>
+                <div class="stat-card border-l-green-500"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500">Pelanggan Aktif</p><p class="text-2xl font-bold text-gray-800">156</p></div><div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center"><i class="fas fa-user-check text-green-500 text-xl"></i></div></div></div>
+                <div class="stat-card border-l-yellow-500"><div class="flex items-center justify-between"><div><p class="text-sm text-gray-500">Pelanggan VIP</p><p class="text-2xl font-bold text-gray-800">32</p></div><div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center"><i class="fas fa-crown text-yellow-500 text-xl"></i></div></div></div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <h3 class="font-bold text-gray-800 text-lg">Daftar Pelanggan</h3>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative"><input type="text" placeholder="Cari pelanggan..." class="form-input pl-10 w-full sm:w-64"><i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i></div>
+                            <button class="btn btn-gold"><i class="fas fa-plus"></i> Tambah Pelanggan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>Nama</th><th>No. Telepon</th><th>Alamat</th><th>Total Transaksi</th><th>Total Belanja</th><th>Status</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                            <tr><td class="font-medium">CUS-001</td><td><div class="flex items-center gap-3"><div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center"><i class="fas fa-crown text-yellow-500 text-sm"></i></div><span>Baruji</span></div></td><td>08123456789</td><td>Jl. Merdeka No. 1</td><td>5</td><td class="font-medium">Rp 15.750.000</td><td><span class="badge badge-yellow">VIP</span></td><td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-edit"></i></button></div></td></tr>
+                            <tr><td class="font-medium">CUS-002</td><td><div class="flex items-center gap-3"><div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center"><i class="fas fa-user text-gray-500 text-sm"></i></div><span>Siti Aminah</span></div></td><td>08234567890</td><td>Jl. Sudirman No. 45</td><td>3</td><td class="font-medium">Rp 8.500.000</td><td><span class="badge badge-green">Aktif</span></td><td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-edit"></i></button></div></td></tr>
+                            <tr><td class="font-medium">CUS-003</td><td><div class="flex items-center gap-3"><div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center"><i class="fas fa-crown text-yellow-500 text-sm"></i></div><span>Ahmad Yani</span></div></td><td>08345678901</td><td>Jl. Gatot Subroto No. 12</td><td>7</td><td class="font-medium">Rp 25.000.000</td><td><span class="badge badge-yellow">VIP</span></td><td><div class="flex gap-1"><button class="p-2 text-blue-500 hover:bg-blue-50 rounded-lg"><i class="fas fa-eye"></i></button><button class="p-2 text-green-500 hover:bg-green-50 rounded-lg"><i class="fas fa-edit"></i></button></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         PAGE: LAPORAN
+         ============================================================ -->
+    <template id="page-laporan">
+        <div class="animate-fadeIn">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group"><div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-yellow-200"><i class="fas fa-calendar-day text-yellow-500 text-xl"></i></div><h3 class="font-bold text-gray-800 mb-1">Laporan Harian</h3><p class="text-sm text-gray-500">Ringkasan hari ini</p></button>
+                <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group"><div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-200"><i class="fas fa-calendar-week text-blue-500 text-xl"></i></div><h3 class="font-bold text-gray-800 mb-1">Laporan Mingguan</h3><p class="text-sm text-gray-500">Ringkasan 7 hari</p></button>
+                <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group"><div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-200"><i class="fas fa-calendar-alt text-green-500 text-xl"></i></div><h3 class="font-bold text-gray-800 mb-1">Laporan Bulanan</h3><p class="text-sm text-gray-500">Ringkasan bulan ini</p></button>
+                <button class="card p-6 text-left hover:shadow-lg transition-all hover:-translate-y-1 group"><div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-200"><i class="fas fa-cog text-purple-500 text-xl"></i></div><h3 class="font-bold text-gray-800 mb-1">Laporan Custom</h3><p class="text-sm text-gray-500">Pilih rentang tanggal</p></button>
+            </div>
+            <div class="card mb-6">
+                <div class="card-body">
+                    <div class="flex flex-col md:flex-row gap-4 items-end">
+                        <div class="flex-1"><label class="block text-sm font-medium text-gray-700 mb-1">Periode</label><select class="form-select"><option>Januari 2026</option><option>Desember 2025</option></select></div>
+                        <div class="flex-1"><label class="block text-sm font-medium text-gray-700 mb-1">Jenis Transaksi</label><select class="form-select"><option>Semua</option><option>Penjualan</option><option>Pembelian</option></select></div>
+                        <div class="flex gap-2"><button class="btn btn-gold"><i class="fas fa-search"></i> Tampilkan</button><button class="btn btn-outline"><i class="fas fa-print"></i> Cetak</button><button class="btn btn-outline"><i class="fas fa-file-excel"></i> Export</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <div class="card"><div class="card-header bg-gradient-to-r from-green-500 to-green-600"><h3 class="font-bold text-white flex items-center gap-2"><i class="fas fa-arrow-up"></i> Total Penjualan</h3></div><div class="card-body"><div class="text-center py-4"><p class="text-3xl font-bold text-green-600">Rp 458.750.000</p><p class="text-sm text-gray-500 mt-1">156 transaksi</p></div></div></div>
+                <div class="card"><div class="card-header bg-gradient-to-r from-blue-500 to-blue-600"><h3 class="font-bold text-white flex items-center gap-2"><i class="fas fa-arrow-down"></i> Total Pembelian</h3></div><div class="card-body"><div class="text-center py-4"><p class="text-3xl font-bold text-blue-600">Rp 312.450.000</p><p class="text-sm text-gray-500 mt-1">98 transaksi</p></div></div></div>
+                <div class="card"><div class="card-header bg-gradient-to-r from-yellow-500 to-yellow-600"><h3 class="font-bold text-white flex items-center gap-2"><i class="fas fa-coins"></i> Laba Kotor</h3></div><div class="card-body"><div class="text-center py-4"><p class="text-3xl font-bold text-yellow-600">Rp 146.300.000</p><p class="text-sm text-gray-500 mt-1">Margin: 31.9%</p></div></div></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         PAGE: PENGATURAN
+         ============================================================ -->
+    <template id="page-pengaturan">
+        <div class="animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-store text-yellow-500"></i> Profil Toko</h3></div>
+                        <div class="card-body">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Toko</label><input type="text" class="form-input" value="TOKO EMAS RAMA"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Tagline</label><input type="text" class="form-input" value="Puji Rahayu"></div>
+                                <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label><input type="text" class="form-input" value="Jl. Raya Pasar No. 123"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Kota</label><input type="text" class="form-input" value="Surabaya"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label><input type="tel" class="form-input" value="(031) 1234567"></div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t"><button class="btn btn-gold"><i class="fas fa-save"></i> Simpan Perubahan</button></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3 class="font-bold text-gray-800 flex items-center gap-2"><i class="fas fa-coins text-yellow-500"></i> Harga Emas</h3></div>
+                        <div class="card-body">
+                            <p class="text-sm text-gray-500 mb-4">Update harga emas per gram untuk kalkulasi transaksi.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Emas 24K (Rp/gr)</label><input type="number" class="form-input" value="1150000"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Emas 22K (Rp/gr)</label><input type="number" class="form-input" value="1050000"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Emas 18K (Rp/gr)</label><input type="number" class="form-input" value="860000"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Emas 16K (Rp/gr)</label><input type="number" class="form-input" value="765000"></div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t flex flex-col sm:flex-row gap-3"><button class="btn btn-gold"><i class="fas fa-save"></i> Update Harga</button><button class="btn btn-outline"><i class="fas fa-sync"></i> Ambil Harga Online</button></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="card"><div class="card-header"><h3 class="font-bold text-gray-800">Akun Pengguna</h3></div><div class="card-body"><div class="flex items-center gap-4 mb-4"><div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center"><i class="fas fa-user text-white text-2xl"></i></div><div><p class="font-medium">Admin Toko</p><p class="text-sm text-gray-500">admin@tokoemas.com</p></div></div><button class="btn btn-outline w-full"><i class="fas fa-key"></i> Ubah Password</button></div></div>
+                    <div class="card"><div class="card-header"><h3 class="font-bold text-gray-800">Backup Data</h3></div><div class="card-body"><p class="text-sm text-gray-500 mb-4">Terakhir backup: 15/01/2026 08:00</p><div class="space-y-2"><button class="btn btn-blue w-full"><i class="fas fa-download"></i> Backup Sekarang</button><button class="btn btn-outline w-full"><i class="fas fa-upload"></i> Restore Data</button></div></div></div>
+                    <div class="card border-red-200"><div class="card-header bg-red-50"><h3 class="font-bold text-red-800 flex items-center gap-2"><i class="fas fa-exclamation-triangle"></i> Zona Berbahaya</h3></div><div class="card-body"><p class="text-sm text-gray-500 mb-4">Aksi ini tidak dapat dibatalkan.</p><button class="btn btn-outline w-full text-red-500 border-red-200 hover:bg-red-50"><i class="fas fa-trash"></i> Reset Semua Data</button></div></div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- JavaScript -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

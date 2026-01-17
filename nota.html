@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Nota - Toko Emas RAMA</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    
+    <!-- Tailwind CSS (Built) -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <style>
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .nota-container {
+                width: 80mm;
+                margin: 0;
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
+        
+        .nota-container {
+            width: 80mm;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            border: 1px dashed #ccc;
+        }
+        
+        .border-dashed-custom {
+            border-top: 1px dashed #000;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <!-- Print Controls -->
+    <div class="no-print max-w-md mx-auto mb-4 px-4">
+        <div class="flex gap-2">
+            <button onclick="window.print()" class="flex-1 bg-gold-500 text-white py-2 px-4 rounded-lg hover:bg-gold-600 transition-colors">
+                <i class="fas fa-print mr-2"></i>Cetak Nota
+            </button>
+            <button onclick="window.close()" class="bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 transition-colors">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Nota Template -->
+    <div class="nota-container">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1 class="text-lg font-bold">TOKO EMAS</h1>
+            <h2 class="text-xl font-bold">RAMA</h2>
+            <p class="text-xs">(PUJI RAHAYU)</p>
+            <p class="text-xs mt-1">Sejak 1979</p>
+            <p class="text-xs">📞 081 229 222 9</p>
+            <p class="text-xs">Cab: Pathok, Kandat, Glingkring</p>
+        </div>
+
+        <div class="border-dashed-custom my-2"></div>
+
+        <!-- Info Transaksi -->
+        <div class="mb-3">
+            <table class="w-full text-xs">
+                <tr>
+                    <td>Tanggal</td>
+                    <td>:</td>
+                    <td id="notaTanggal">06/03/2025</td>
+                </tr>
+                <tr>
+                    <td>No. Nota</td>
+                    <td>:</td>
+                    <td id="notaNo">#TRX-001</td>
+                </tr>
+                <tr>
+                    <td>Pelanggan</td>
+                    <td>:</td>
+                    <td id="notaPelanggan">Baruji</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="border-dashed-custom my-2"></div>
+
+        <!-- Detail Barang -->
+        <div class="mb-3">
+            <p class="font-bold text-xs mb-2">DETAIL BARANG:</p>
+            <div id="notaItems">
+                <div class="mb-2">
+                    <p class="font-medium">Gelang Mainan Siem Verny</p>
+                    <p class="text-xs text-gray-600">MM S Vancleef Hitam</p>
+                    <p class="text-xs text-gray-600">Hak Lobster</p>
+                    <table class="w-full text-xs mt-1">
+                        <tr>
+                            <td>Kadar</td>
+                            <td>:</td>
+                            <td>T.95 (18K)</td>
+                        </tr>
+                        <tr>
+                            <td>Berat</td>
+                            <td>:</td>
+                            <td>1.95 gr</td>
+                        </tr>
+                        <tr>
+                            <td>Harga/gr</td>
+                            <td>:</td>
+                            <td>Rp 780.000</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-dashed-custom my-2"></div>
+
+        <!-- Perhitungan -->
+        <div class="mb-3">
+            <table class="w-full text-xs">
+                <tr>
+                    <td>Subtotal</td>
+                    <td class="text-right">780 x 1.95</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="text-right font-medium">= Rp 1.521.000</td>
+                </tr>
+                <tr>
+                    <td>Ongkos</td>
+                    <td class="text-right">Rp 35.000</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="border-dashed-custom my-2"></div>
+
+        <!-- Total -->
+        <div class="mb-3">
+            <table class="w-full">
+                <tr>
+                    <td class="font-bold">TOTAL</td>
+                    <td class="text-right font-bold text-lg" id="notaTotal">Rp 1.375.000</td>
+                </tr>
+            </table>
+            <p class="text-xs mt-2">Terbilang:</p>
+            <p class="text-xs italic" id="notaTerbilang">Satu Juta Tiga Ratus Tujuh Puluh Lima Ribu Rupiah</p>
+        </div>
+
+        <div class="border-dashed-custom my-2"></div>
+
+        <!-- Footer -->
+        <div class="text-center text-xs mt-4">
+            <p class="font-bold mb-2">PERHATIAN:</p>
+            <p class="text-left leading-tight">
+                • Saat menjual barang harus membawa surat ini.<br>
+                • Segala pengaduan/komplain mengenai berat, kadar, dll.<br>
+                  Dilayani dalam tempo 2 hari terhitung mulai tanggal<br>
+                  pada surat ini dibuat.<br>
+                • Harga dapat berubah sewaktu-waktu tanpa ada<br>
+                  pemberitahuan terlebih dahulu.
+            </p>
+        </div>
+
+        <div class="border-dashed-custom my-3"></div>
+
+        <!-- Tanda Tangan -->
+        <div class="flex justify-between mt-4 text-xs">
+            <div class="text-center">
+                <p>Pembeli,</p>
+                <div class="h-12"></div>
+                <p class="border-t border-black pt-1" id="ttdPembeli">(Baruji)</p>
+            </div>
+            <div class="text-center">
+                <p>Penjual,</p>
+                <div class="h-12"></div>
+                <p class="border-t border-black pt-1">(Toko Emas RAMA)</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 text-xs">
+            <p>*** Terima Kasih ***</p>
+            <p>Atas Kunjungan Anda</p>
+        </div>
+    </div>
+
+    <script>
+        // Get data from URL parameters or localStorage
+        function loadNotaData() {
+            const params = new URLSearchParams(window.location.search);
+            
+            // Example: populate from parameters
+            if (params.get('tanggal')) {
+                document.getElementById('notaTanggal').textContent = params.get('tanggal');
+            }
+            if (params.get('no')) {
+                document.getElementById('notaNo').textContent = params.get('no');
+            }
+            if (params.get('pelanggan')) {
+                document.getElementById('notaPelanggan').textContent = params.get('pelanggan');
+                document.getElementById('ttdPembeli').textContent = `(${params.get('pelanggan')})`;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadNotaData);
+    </script>
+</body>
+</html>

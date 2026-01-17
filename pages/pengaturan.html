@@ -1,0 +1,207 @@
+<!-- ========================================
+     PENGATURAN PAGE
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<div class="animate-fadeIn">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Settings Forms -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Shop Profile -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-store text-yellow-500"></i> Profil Toko
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Toko</label>
+                            <input type="text" id="shopName" class="form-input" value="TOKO EMAS RAMA">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tagline</label>
+                            <input type="text" class="form-input" value="Puji Rahayu">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
+                            <input type="text" class="form-input" value="Jl. Raya Pasar No. 123">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Kota</label>
+                            <input type="text" class="form-input" value="Surabaya">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label>
+                            <input type="tel" class="form-input" value="(031) 1234567">
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t">
+                        <button class="btn btn-gold">
+                            <i class="fas fa-save"></i> Simpan Perubahan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gold Prices -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-coins text-yellow-500"></i> Harga Emas
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-sm text-gray-500 mb-4">Update harga emas per gram. Harga ini akan digunakan untuk kalkulasi transaksi.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Emas 24K (Rp/gr)</label>
+                            <input type="number" id="price24K" class="form-input" value="1150000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Emas 22K (Rp/gr)</label>
+                            <input type="number" id="price22K" class="form-input" value="1050000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Emas 18K (Rp/gr)</label>
+                            <input type="number" id="price18K" class="form-input" value="860000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Emas 16K (Rp/gr)</label>
+                            <input type="number" id="price16K" class="form-input" value="765000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Emas 14K (Rp/gr)</label>
+                            <input type="number" id="price14K" class="form-input" value="670000">
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t flex flex-col sm:flex-row gap-3">
+                        <button class="btn btn-gold">
+                            <i class="fas fa-save"></i> Update Harga
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-sync"></i> Ambil Harga Online
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nota Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-receipt text-yellow-500"></i> Pengaturan Nota
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Prefix No. Nota Penjualan</label>
+                            <input type="text" class="form-input" value="TRX">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Prefix No. Nota Pembelian</label>
+                            <input type="text" class="form-input" value="BUY">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Catatan di Nota</label>
+                            <textarea class="form-input" rows="2" placeholder="Catatan yang akan ditampilkan di nota">Terima kasih atas kepercayaan Anda. Barang yang sudah dibeli tidak dapat dikembalikan.</textarea>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 text-yellow-500 rounded border-gray-300 focus:ring-yellow-500" checked>
+                            <span class="text-sm text-gray-700">Cetak nota otomatis setelah transaksi</span>
+                        </label>
+                    </div>
+                    <div class="mt-4 pt-4 border-t">
+                        <button class="btn btn-gold">
+                            <i class="fas fa-save"></i> Simpan Pengaturan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Settings -->
+        <div class="space-y-6">
+            <!-- Account -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800">Akun Pengguna</h3>
+                </div>
+                <div class="card-body">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Admin Toko</p>
+                            <p class="text-sm text-gray-500">admin@tokoemas.com</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline w-full">
+                        <i class="fas fa-key"></i> Ubah Password
+                    </button>
+                </div>
+            </div>
+
+            <!-- Backup -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800">Backup Data</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-sm text-gray-500 mb-4">Terakhir backup: 05/03/2025 08:00</p>
+                    <div class="space-y-2">
+                        <button class="btn btn-blue w-full">
+                            <i class="fas fa-download"></i> Backup Sekarang
+                        </button>
+                        <button class="btn btn-outline w-full">
+                            <i class="fas fa-upload"></i> Restore Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Info -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800">Informasi Sistem</h3>
+                </div>
+                <div class="card-body text-sm">
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Versi Aplikasi</span>
+                            <span class="font-medium">1.0.0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Database</span>
+                            <span class="font-medium text-green-500">Connected</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Last Update</span>
+                            <span class="font-medium">06/03/2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="card border-red-200">
+                <div class="card-header bg-red-50">
+                    <h3 class="font-bold text-red-800 flex items-center gap-2">
+                        <i class="fas fa-exclamation-triangle"></i> Zona Berbahaya
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-sm text-gray-500 mb-4">Aksi ini tidak dapat dibatalkan. Harap berhati-hati.</p>
+                    <button class="btn w-full text-red-500 border border-red-200 hover:bg-red-50">
+                        <i class="fas fa-trash"></i> Reset Semua Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+/* ========================================
+   TOKO EMAS RAMA - Tailwind CSS v4
+   Sistem Pembukuan Toko Emas
+   ======================================== */
+
+/* Custom Theme Variables */
+@theme {
+  --color-gold-50: #fffbeb;
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
+}
+
+/* ----------------------------------------
+   Layout Styles
+   ---------------------------------------- */
+
+/* Main Content Area */
+.main-content {
+  @apply ml-0 min-h-screen transition-[margin-left] duration-300 ease-in-out;
+  
+  @media (min-width: 1024px) {
+    @apply ml-64;
+  }
+}
+
+/* Sidebar */
+.sidebar {
+  @apply fixed left-0 top-0 z-40 h-screen w-64 text-white -translate-x-full transition-transform duration-300 ease-in-out flex flex-col;
+  background: linear-gradient(to bottom, #111827, #1f2937);
+  
+  &.active {
+    @apply translate-x-0;
+  }
+  
+  @media (min-width: 1024px) {
+    @apply translate-x-0;
+  }
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  @apply fixed inset-0 bg-black/50 z-30 hidden;
+  
+  &.active {
+    @apply block;
+  }
+  
+  @media (min-width: 1024px) {
+    @apply !hidden;
+  }
+}
+
+/* ----------------------------------------
+   Navigation Styles
+   ---------------------------------------- */
+
+.nav-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 text-gray-400;
+  
+  &:hover {
+    @apply bg-white/10 text-white;
+  }
+  
+  &.active {
+    @apply text-white shadow-lg;
+    background: linear-gradient(to right, var(--color-gold-500), var(--color-gold-600));
+    box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+  }
+  
+  & i {
+    @apply w-5 text-center;
+  }
+}
+
+/* ----------------------------------------
+   Card Styles
+   ---------------------------------------- */
+
+.card {
+  @apply bg-white rounded-xl shadow-sm overflow-hidden;
+}
+
+.card-header {
+  @apply p-6 border-b border-gray-100;
+}
+
+.card-body {
+  @apply p-6;
+}
+
+.stat-card {
+  @apply bg-white rounded-xl shadow-sm p-6 border-l-4 transition-all duration-200;
+  
+  &:hover {
+    @apply -translate-y-0.5 shadow-md;
+  }
+}
+
+/* ----------------------------------------
+   Button Styles
+   ---------------------------------------- */
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm transition-all duration-200 cursor-pointer border-none;
+}
+
+.btn-gold {
+  @apply text-white;
+  background: linear-gradient(to right, var(--color-gold-500), var(--color-gold-600));
+  
+  &:hover {
+    box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+  }
+}
+
+.btn-outline {
+  @apply bg-transparent border border-gray-200 text-gray-700;
+  
+  &:hover {
+    @apply bg-gray-50;
+  }
+}
+
+/* ----------------------------------------
+   Form Styles
+   ---------------------------------------- */
+
+.form-input {
+  @apply w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm transition-all duration-200 outline-none;
+  
+  &:focus {
+    border-color: var(--color-gold-500);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+  }
+}
+
+.form-select {
+  @apply w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none;
+  
+  &:focus {
+    border-color: var(--color-gold-500);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+  }
+}
+
+/* ----------------------------------------
+   Table Styles
+   ---------------------------------------- */
+
+.data-table {
+  @apply w-full border-collapse;
+  
+  & th {
+    @apply px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-left border-b border-gray-200;
+  }
+  
+  & td {
+    @apply p-4 text-sm border-b border-gray-100;
+  }
+  
+  & tbody tr:hover {
+    @apply bg-gray-50;
+  }
+}
+
+/* ----------------------------------------
+   Badge Styles
+   ---------------------------------------- */
+
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-green {
+  @apply bg-emerald-100 text-emerald-800;
+}
+
+.badge-blue {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.badge-yellow {
+  @apply bg-amber-100 text-amber-800;
+}
+
+.badge-red {
+  @apply bg-red-100 text-red-800;
+}
+
+/* ----------------------------------------
+   Modal Styles
+   ---------------------------------------- */
+
+.modal-backdrop {
+  @apply fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 opacity-0 invisible transition-all duration-300;
+  
+  &.active {
+    @apply opacity-100 visible;
+    
+    & .modal {
+      @apply scale-100;
+    }
+  }
+}
+
+.modal {
+  @apply bg-white rounded-xl shadow-2xl w-full max-w-lg scale-95 transition-transform duration-300;
+}
+
+/* ----------------------------------------
+   Toast Styles
+   ---------------------------------------- */
+
+.toast {
+  @apply flex items-center gap-3 px-5 py-4 rounded-lg shadow-lg;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-success {
+  @apply bg-emerald-100 text-emerald-800 border-l-4 border-emerald-500;
+}
+
+.toast-error {
+  @apply bg-red-100 text-red-800 border-l-4 border-red-500;
+}
+
+/* ----------------------------------------
+   Quick Action Buttons
+   ---------------------------------------- */
+
+.quick-action-btn {
+  @apply flex flex-col items-center p-4 rounded-xl text-white transition-all duration-300 cursor-pointer border-none;
+  
+  &:hover {
+    @apply -translate-y-1 shadow-lg;
+  }
+}
+
+/* ----------------------------------------
+   Price Card
+   ---------------------------------------- */
+
+.price-card {
+  @apply rounded-xl p-6 text-white;
+  background: linear-gradient(135deg, var(--color-gold-500), var(--color-gold-600));
+}
+
+.price-item {
+  @apply flex justify-between px-4 py-3 bg-white/20 rounded-lg mb-3;
+}
+
+/* ----------------------------------------
+   Stock Alert
+   ---------------------------------------- */
+
+.stock-alert-item {
+  @apply flex items-center justify-between px-4 py-3 rounded-lg mb-3;
+  
+  &.critical {
+    @apply bg-red-100;
+  }
+  
+  &.low {
+    @apply bg-orange-100;
+  }
+  
+  &.warning {
+    @apply bg-amber-100;
+  }
+}
+
+/* ----------------------------------------
+   Pagination
+   ---------------------------------------- */
+
+.pagination-btn {
+  @apply flex items-center justify-center w-9 h-9 rounded-md text-sm text-gray-500 bg-white border border-gray-200 cursor-pointer;
+  
+  &.active {
+    @apply text-white border-transparent;
+    background: linear-gradient(to right, var(--color-gold-500), var(--color-gold-600));
+  }
+}
+
+/* ----------------------------------------
+   Loading & Animation
+   ---------------------------------------- */
+
+.loading-spinner {
+  @apply border-3 border-gray-100 rounded-full;
+  border-top-color: var(--color-gold-500);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ----------------------------------------
+   Print Styles
+   ---------------------------------------- */
+
+@media print {
+  .no-print {
+    @apply !hidden;
+  }
+  
+  .sidebar, .sidebar-overlay {
+    @apply !hidden;
+  }
+  
+  .main-content {
+    @apply !ml-0;
+  }
+}

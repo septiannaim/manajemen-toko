@@ -1,0 +1,474 @@
+/* ========================================
+   TOKO EMAS RAMA - Main CSS
+   Tailwind CSS v4
+   ======================================== */
+
+@import "tailwindcss";
+
+/* ========================================
+   Custom Theme Variables
+   ======================================== */
+
+@theme {
+    --color-gold-50: #fffbeb;
+    --color-gold-100: #fef3c7;
+    --color-gold-200: #fde68a;
+    --color-gold-300: #fcd34d;
+    --color-gold-400: #fbbf24;
+    --color-gold-500: #f59e0b;
+    --color-gold-600: #d97706;
+    --color-gold-700: #b45309;
+    --color-gold-800: #92400e;
+    --color-gold-900: #78350f;
+}
+
+/* ========================================
+   Layout Components
+   ======================================== */
+
+/* Main Content Area */
+.main-content {
+    @apply ml-0 min-h-screen transition-[margin-left] duration-300 ease-in-out;
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        @apply ml-64;
+    }
+}
+
+/* Sidebar */
+.sidebar {
+    @apply fixed left-0 top-0 z-40 h-screen w-64 bg-linear-to-b from-gray-900 to-gray-800 text-white -translate-x-full transition-transform duration-300 ease-in-out flex flex-col;
+}
+
+.sidebar.active {
+    @apply translate-x-0;
+}
+
+@media (min-width: 1024px) {
+    .sidebar {
+        @apply translate-x-0;
+    }
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    @apply fixed inset-0 bg-black/50 z-30 hidden;
+}
+
+.sidebar-overlay.active {
+    @apply block;
+}
+
+@media (min-width: 1024px) {
+    .sidebar-overlay {
+        @apply !hidden;
+    }
+}
+
+/* ========================================
+   Navigation Components
+   ======================================== */
+
+.nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 text-gray-400;
+}
+
+.nav-link:hover {
+    @apply bg-white/10 text-white;
+}
+
+.nav-link.active {
+    @apply bg-linear-to-r from-gold-500 to-gold-600 text-white shadow-lg shadow-gold-500/30;
+}
+
+.nav-link i {
+    @apply w-5 text-center;
+}
+
+/* ========================================
+   Card Components
+   ======================================== */
+
+.card {
+    @apply bg-white rounded-xl shadow-sm overflow-hidden;
+}
+
+.card-header {
+    @apply p-6 border-b border-gray-100;
+}
+
+.card-body {
+    @apply p-6;
+}
+
+.stat-card {
+    @apply bg-white rounded-xl shadow-sm p-6 border-l-4 transition-all duration-200;
+}
+
+.stat-card:hover {
+    @apply -translate-y-0.5 shadow-md;
+}
+
+/* ========================================
+   Button Components
+   ======================================== */
+
+.btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm transition-all duration-200 cursor-pointer border-none;
+}
+
+.btn-gold {
+    @apply bg-linear-to-r from-gold-500 to-gold-600 text-white;
+}
+
+.btn-gold:hover {
+    @apply shadow-lg shadow-gold-500/30;
+}
+
+.btn-outline {
+    @apply bg-transparent border border-gray-200 text-gray-700;
+}
+
+.btn-outline:hover {
+    @apply bg-gray-50;
+}
+
+.btn-danger {
+    @apply bg-red-500 text-white;
+}
+
+.btn-danger:hover {
+    @apply bg-red-600 shadow-lg shadow-red-500/30;
+}
+
+.btn-success {
+    @apply bg-green-500 text-white;
+}
+
+.btn-success:hover {
+    @apply bg-green-600 shadow-lg shadow-green-500/30;
+}
+
+/* ========================================
+   Form Components
+   ======================================== */
+
+.form-input {
+    @apply w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm transition-all duration-200 outline-none;
+}
+
+.form-input:focus {
+    @apply border-gold-500 ring-3 ring-gold-500/10;
+}
+
+.form-select {
+    @apply w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none;
+}
+
+.form-select:focus {
+    @apply border-gold-500 ring-3 ring-gold-500/10;
+}
+
+.form-label {
+    @apply block text-sm font-medium text-gray-700 mb-1.5;
+}
+
+/* ========================================
+   Table Components
+   ======================================== */
+
+.data-table {
+    @apply w-full border-collapse;
+}
+
+.data-table th {
+    @apply px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-left border-b border-gray-200;
+}
+
+.data-table td {
+    @apply px-4 py-4 text-sm border-b border-gray-100;
+}
+
+.data-table tbody tr:hover {
+    @apply bg-gray-50;
+}
+
+/* ========================================
+   Badge Components
+   ======================================== */
+
+.badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-green {
+    @apply bg-green-100 text-green-800;
+}
+
+.badge-blue {
+    @apply bg-blue-100 text-blue-800;
+}
+
+.badge-yellow {
+    @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-red {
+    @apply bg-red-100 text-red-800;
+}
+
+.badge-gray {
+    @apply bg-gray-100 text-gray-800;
+}
+
+/* ========================================
+   Modal Components
+   ======================================== */
+
+.modal-backdrop {
+    @apply fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 opacity-0 invisible transition-all duration-300;
+}
+
+.modal-backdrop.active {
+    @apply opacity-100 visible;
+}
+
+.modal {
+    @apply bg-white rounded-xl shadow-2xl w-full max-w-lg scale-95 transition-transform duration-300;
+}
+
+.modal-backdrop.active .modal {
+    @apply scale-100;
+}
+
+.modal-header {
+    @apply flex items-center justify-between p-6 border-b border-gray-100;
+}
+
+.modal-body {
+    @apply p-6;
+}
+
+.modal-footer {
+    @apply flex items-center justify-end gap-3 p-6 border-t border-gray-100;
+}
+
+/* ========================================
+   Toast Components
+   ======================================== */
+
+.toast {
+    @apply flex items-center gap-3 px-5 py-4 rounded-xl shadow-xl bg-white border;
+    animation: toastSlideIn 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(100%) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes toastSlideOut {
+    from {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%) scale(0.9);
+        opacity: 0;
+    }
+}
+
+.toast-success {
+    @apply border-green-200 bg-green-50;
+}
+
+.toast-success .toast-icon {
+    @apply text-green-500 bg-green-100;
+}
+
+.toast-error {
+    @apply border-red-200 bg-red-50;
+}
+
+.toast-error .toast-icon {
+    @apply text-red-500 bg-red-100;
+}
+
+.toast-warning {
+    @apply border-yellow-200 bg-yellow-50;
+}
+
+.toast-warning .toast-icon {
+    @apply text-yellow-600 bg-yellow-100;
+}
+
+.toast-info {
+    @apply border-blue-200 bg-blue-50;
+}
+
+.toast-info .toast-icon {
+    @apply text-blue-500 bg-blue-100;
+}
+
+.toast-icon {
+    @apply w-10 h-10 rounded-full flex items-center justify-center shrink-0;
+}
+
+.toast-content {
+    @apply flex-1 min-w-0;
+}
+
+.toast-title {
+    @apply font-semibold text-gray-800 text-sm;
+}
+
+.toast-message {
+    @apply text-gray-600 text-sm;
+}
+
+.toast-close {
+    @apply p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors shrink-0;
+}
+
+.toast-progress {
+    @apply absolute bottom-0 left-0 h-1 rounded-b-xl transition-all duration-100;
+}
+
+.toast-success .toast-progress {
+    @apply bg-green-500;
+}
+
+.toast-error .toast-progress {
+    @apply bg-red-500;
+}
+
+.toast-warning .toast-progress {
+    @apply bg-yellow-500;
+}
+
+.toast-info .toast-progress {
+    @apply bg-blue-500;
+}
+
+/* ========================================
+   Quick Action Components
+   ======================================== */
+
+.quick-action-btn {
+    @apply flex flex-col items-center p-4 rounded-xl text-white transition-all duration-300 cursor-pointer border-none;
+}
+
+.quick-action-btn:hover {
+    @apply -translate-y-1 shadow-xl;
+}
+
+/* ========================================
+   Price Card Components
+   ======================================== */
+
+.price-card {
+    @apply bg-linear-to-br from-gold-500 to-gold-600 rounded-xl p-6 text-white;
+}
+
+.price-item {
+    @apply flex justify-between p-3 bg-white/20 rounded-lg mb-3 last:mb-0;
+}
+
+/* ========================================
+   Stock Alert Components
+   ======================================== */
+
+.stock-alert-item {
+    @apply flex items-center justify-between p-3 rounded-lg mb-3 last:mb-0;
+}
+
+.stock-alert-item.critical {
+    @apply bg-red-100;
+}
+
+.stock-alert-item.low {
+    @apply bg-orange-100;
+}
+
+.stock-alert-item.warning {
+    @apply bg-yellow-100;
+}
+
+/* ========================================
+   Pagination Components
+   ======================================== */
+
+.pagination-btn {
+    @apply flex items-center justify-center w-9 h-9 rounded-md text-sm text-gray-500 bg-white border border-gray-200 cursor-pointer transition-all duration-200;
+}
+
+.pagination-btn:hover {
+    @apply bg-gray-50;
+}
+
+.pagination-btn.active {
+    @apply bg-linear-to-r from-gold-500 to-gold-600 text-white border-transparent;
+}
+
+/* ========================================
+   Loading & Animation
+   ======================================== */
+
+.loading-spinner {
+    @apply border-3 border-gray-200 rounded-full border-t-gold-500 animate-spin;
+}
+
+.animate-fadeIn {
+    @apply animate-[fadeIn_0.3s_ease];
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========================================
+   Dropdown Components
+   ======================================== */
+
+.dropdown {
+    @apply relative;
+}
+
+.dropdown-menu {
+    @apply absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 opacity-0 invisible transition-all duration-200 z-50;
+}
+
+.dropdown-menu.active {
+    @apply opacity-100 visible;
+}
+
+.dropdown-item {
+    @apply flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer transition-colors duration-150;
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+    .no-print {
+        @apply !hidden;
+    }
+    
+    .sidebar, .sidebar-overlay {
+        @apply !hidden;
+    }
+    
+    .main-content {
+        @apply !ml-0;
+    }
+}

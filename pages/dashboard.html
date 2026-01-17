@@ -1,0 +1,223 @@
+<!-- ========================================
+     DASHBOARD PAGE
+     Toko Emas RAMA - Sistem Pembukuan
+     ======================================== -->
+
+<div class="animate-fadeIn">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6">
+        <!-- Penjualan Hari Ini -->
+        <div class="stat-card border-l-yellow-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Penjualan Hari Ini</p>
+                    <p class="text-xl md:text-2xl font-bold text-gray-800">Rp 15.750.000</p>
+                    <p class="text-xs text-green-500 mt-1">
+                        <i class="fas fa-arrow-up"></i> 12% dari kemarin
+                    </p>
+                </div>
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-chart-line text-yellow-500 text-lg md:text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pembelian Hari Ini -->
+        <div class="stat-card border-l-blue-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Pembelian Hari Ini</p>
+                    <p class="text-xl md:text-2xl font-bold text-gray-800">Rp 8.500.000</p>
+                    <p class="text-xs text-blue-500 mt-1">
+                        <i class="fas fa-arrow-down"></i> 5% dari kemarin
+                    </p>
+                </div>
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-shopping-bag text-blue-500 text-lg md:text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Transaksi -->
+        <div class="stat-card border-l-green-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Total Transaksi</p>
+                    <p class="text-xl md:text-2xl font-bold text-gray-800">24</p>
+                    <p class="text-xs text-green-500 mt-1">
+                        <i class="fas fa-check-circle"></i> 3 pending
+                    </p>
+                </div>
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-receipt text-green-500 text-lg md:text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stok Emas -->
+        <div class="stat-card border-l-purple-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Stok Emas</p>
+                    <p class="text-xl md:text-2xl font-bold text-gray-800">245.5 gr</p>
+                    <p class="text-xs text-purple-500 mt-1">
+                        <i class="fas fa-gem"></i> 156 item
+                    </p>
+                </div>
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-cubes text-purple-500 text-lg md:text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
+        <button data-page="penjualan" class="quick-action-btn bg-gradient-to-r from-yellow-500 to-yellow-600">
+            <i class="fas fa-plus-circle"></i>
+            <span class="text-sm font-medium">Penjualan Baru</span>
+        </button>
+        <button data-page="pembelian" class="quick-action-btn bg-gradient-to-r from-blue-500 to-blue-600">
+            <i class="fas fa-store"></i>
+            <span class="text-sm font-medium">Beli dari Pelanggan</span>
+        </button>
+        <button data-page="stok" class="quick-action-btn bg-gradient-to-r from-green-500 to-green-600">
+            <i class="fas fa-boxes"></i>
+            <span class="text-sm font-medium">Cek Stok</span>
+        </button>
+        <button data-page="laporan" class="quick-action-btn bg-gradient-to-r from-purple-500 to-purple-600">
+            <i class="fas fa-file-alt"></i>
+            <span class="text-sm font-medium">Cetak Laporan</span>
+        </button>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Recent Transactions -->
+        <div class="lg:col-span-2 card">
+            <div class="card-header">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-gray-800">Transaksi Terbaru</h3>
+                    <a href="#" data-page="transaksi" class="text-yellow-500 hover:text-yellow-600 text-sm font-medium">
+                        Lihat Semua <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="overflow-x-auto">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No. Nota</th>
+                                <th>Pelanggan</th>
+                                <th>Jenis</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium">#TRX-001</td>
+                                <td>Baruji</td>
+                                <td><span class="badge badge-green">Jual</span></td>
+                                <td class="font-medium">Rp 1.375.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-002</td>
+                                <td>Siti Aminah</td>
+                                <td><span class="badge badge-blue">Beli</span></td>
+                                <td class="font-medium">Rp 2.850.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-003</td>
+                                <td>Ahmad Yani</td>
+                                <td><span class="badge badge-green">Jual</span></td>
+                                <td class="font-medium">Rp 5.200.000</td>
+                                <td><span class="badge badge-yellow">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-004</td>
+                                <td>Dewi Lestari</td>
+                                <td><span class="badge badge-green">Jual</span></td>
+                                <td class="font-medium">Rp 3.750.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium">#TRX-005</td>
+                                <td>Budi Santoso</td>
+                                <td><span class="badge badge-blue">Beli</span></td>
+                                <td class="font-medium">Rp 4.100.000</td>
+                                <td><span class="badge badge-blue">Selesai</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Widgets -->
+        <div class="space-y-6">
+            <!-- Gold Price Card -->
+            <div class="price-card">
+                <h3 class="font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-coins"></i> Harga Emas Hari Ini
+                </h3>
+                <div class="space-y-2">
+                    <div class="price-item">
+                        <span>Emas 24K</span>
+                        <span class="font-bold">Rp 1.150.000/gr</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Emas 22K</span>
+                        <span class="font-bold">Rp 1.050.000/gr</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Emas 18K</span>
+                        <span class="font-bold">Rp 860.000/gr</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Emas 16K</span>
+                        <span class="font-bold">Rp 765.000/gr</span>
+                    </div>
+                </div>
+                <button data-page="pengaturan" class="w-full mt-4 bg-white text-yellow-600 font-medium py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-edit mr-2"></i>Update Harga
+                </button>
+            </div>
+
+            <!-- Low Stock Alert -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-exclamation-triangle text-orange-500"></i> Stok Menipis
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="stock-alert-item critical">
+                        <div class="stock-alert-info">
+                            <h4>Cincin Kawin 22K</h4>
+                            <p>Sisa 2 pcs</p>
+                        </div>
+                        <span class="stock-alert-status critical">Kritis</span>
+                    </div>
+                    <div class="stock-alert-item low">
+                        <div class="stock-alert-info">
+                            <h4>Gelang Rantai 18K</h4>
+                            <p>Sisa 3 pcs</p>
+                        </div>
+                        <span class="stock-alert-status low">Rendah</span>
+                    </div>
+                    <div class="stock-alert-item warning">
+                        <div class="stock-alert-info">
+                            <h4>Kalung Milo 24K</h4>
+                            <p>Sisa 5 pcs</p>
+                        </div>
+                        <span class="stock-alert-status warning">Perlu Restock</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
